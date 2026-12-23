@@ -1,0 +1,194 @@
+# Opinion pieces and media appearances, newest first.
+# An opinion article may carry `topic`. A paper in research.yaml that names the same value
+# under media.topic links to the Media section and marks those pieces.
+opinion:
+  - title: "Autócratas en modo crisis: cómo adaptan los dictadores las opciones de distribución durante las crisis económicas"
+    url: "https://egobiernoytp.tec.mx/es/blog/autocratas-modo-crisis"
+    outlet: "Blog EGTP"
+    date: "January 2026"
+  - title: "How Machado Can Steer Venezuela Toward Democracy"
+    url: "https://www.journalofdemocracy.org/online-exclusive/how-machado-can-steer-venezuela-toward-democracy/"
+    outlet: "Journal of Democracy"
+    date: "January 2026"
+    topic: transition
+  - title: "Trump Picked This Fight With Maduro. He Can’t Back Down."
+    url: "https://www.nytimes.com/2025/12/10/opinion/trum-maduro-venezuela.html"
+    outlet: "The New York Times"
+    date: "December 2025"
+    topic: transition
+  - title: "How Venezuela Actually Becomes a Democracy"
+    url: "https://www.journalofdemocracy.org/online-exclusive/how-venezuela-actually-becomes-a-democracy/"
+    outlet: "Journal of Democracy"
+    date: "December 2025"
+    topic: transition
+  - title: "The Time has Come for Credible Off-Ramps In Venezuela"
+    url: "https://www.caracaschronicles.com/2025/11/18/the-time-has-come-for-credible-off-ramps-in-venezuela/"
+    outlet: "Caracas Chronicles"
+    date: "November 2025"
+    topic: transition
+  - title: "El clima como brújula: cómo los refugiados venezolanos eligen su destino en América del Sur"
+    url: "https://egobiernoytp.tec.mx/es/blog/clima-brujula-migracion-refugiados-venezolanos"
+    outlet: "Blog EGTP"
+    date: "September 2025"
+    topic: migration
+  - title: "What should Biden do about Venezuela?"
+    url: "https://www.project-syndicate.org/commentary/biden-strategy-on-venezuela-by-ricardo-hausmann-and-jose-morales-arilla-2021-03"
+    outlet: "Project Syndicate"
+    date: "March 2021"
+  - title: "Miami Trumps Biden"
+    url: "https://www.project-syndicate.org/commentary/how-trump-won-with-venezuela-in-miami-by-ricardo-hausmann-and-jos-morales-arilla-2020-12?barrier=accesspaylog"
+    outlet: "Project Syndicate"
+    date: "December 2020"
+  - title: "The left in the Americas and the problem of losing the moral high ground on Venezuela"
+    url: "https://www.caracaschronicles.com/2018/03/09/the-left-in-the-americas-and-the-problem-with-losing-the-moral-high-ground-on-venezuela/"
+    outlet: "Caracas Chronicles"
+    date: "March 2018"
+  - title: "Taking apart a false dichotomy: Diversification"
+    url: "https://www.caracaschronicles.com/2017/12/22/dismounting-false-dichotomy-venezuela-energetica-diversification/"
+    outlet: "Caracas Chronicles"
+    date: "December 2017"
+  - title: "Laissez-Faire structural transformation (and other myths)"
+    url: "https://www.caracaschronicles.com/2016/12/27/laissez-faire-structural-transformation-myths/"
+    outlet: "Caracas Chronicles"
+    date: "December 2016"
+  - title: "'We're rich!' and other myths"
+    url: "https://www.caracaschronicles.com/2016/07/29/were-rich-and-other-myths/"
+    outlet: "Caracas Chronicles"
+    date: "July 2016"
+  - title: "The constitutional clash we want"
+    url: "https://www.caracaschronicles.com/2016/01/13/50591/"
+    outlet: "Caracas Chronicles"
+    date: "January 2016"
+  - title: "Doña Petra vs. The Machine"
+    url: "https://www.caracaschronicles.com/2015/10/26/dona-petra-vs-the-machine/"
+    outlet: "Caracas Chronicles"
+    date: "October 2015"
+  - title: "Gasolina: Ajuste, Reflexión y Condición"
+    url: "https://cronicadesdewashington.blogspot.com/2013/12/gasolina-ajuste-reflexion-y-condicion.html?m=1"
+    outlet: "El Universal"
+    date: "December 2013"
+
+# Interviews are grouped by topic. Each entry is one subject (title) with the places where it
+# appeared. A date on the entry is shared by all its appearances (a syndicated column).
+# An entry without a title takes the topic as its subject. `about` overrides the topic id
+# for the link from a paper; `note` is shown in parentheses after the outlet.
+interviews:
+  - id: sanctions
+    topic: "US sanctions on Venezuela"
+    entries:
+      - title: "Venezuelan gold retained in the United Kingdom"
+        appearances:
+          - outlet: "Unión Radio"
+            url: "https://www.youtube.com/watch?v=c3926ij1n3U"
+            date: "October 2026"
+      - title: "Sanctions and political negotiations in Venezuela"
+        appearances:
+          - outlet: "Unión Radio"
+            url: "https://www.youtube.com/watch?v=CRfVCjN0JZM"
+            date: "July 2026"
+      - title: "The book *From Collective Punishment to Constraints on Authority*"
+        appearances:
+          - outlet: "Tres Preguntas Podcast"
+            url: "https://www.youtube.com/watch?v=Lb_DuwhUKAY&t=422s"
+            date: "July 2026"
+          - outlet: "UPenn's Ceteris Paribus Podcast"
+            url: "https://www.youtube.com/watch?v=Sa75m77Y0WE"
+            date: "July 2026"
+          - outlet: "Runrunes/TalCual/ElPitazo"
+            url: "https://x.com/RunRunesWeb/status/2059413125615550665"
+            note: "min 13:30"
+            date: "May 2026"
+          - outlet: "VPI TV"
+            url: "https://www.youtube.com/watch?v=fjUAXp9qg6w"
+            date: "May 2026"
+          - outlet: "Caracas Chronicles"
+            url: "https://www.youtube.com/watch?v=QcjeMK-Ds14&t=341s"
+            date: "May 2026"
+  - id: earthquake
+    topic: "Venezuela's double earthquake"
+    entries:
+      - appearances:
+          - outlet: "CNN En Español's Oppenheimer Presenta"
+            url: "https://www.youtube.com/watch?v=ag4x9nPdj6E"
+            note: "min 23:15"
+            date: "July 2026"
+          - outlet: "Esto es Venezueling Podcast"
+            url: "https://www.youtube.com/watch?v=JzP_-CZ8FB0"
+            date: "July 2026"
+  - id: transition
+    topic: "Venezuela's political transition"
+    entries:
+      - title: "The *Journal of Democracy* article on democracy and transitional justice in Venezuela"
+        appearances:
+          - outlet: "Review of Democracy"
+            url: "https://revdem.ceu.edu/2026/05/11/democracy-authoritarianism-venezuela/"
+            date: "April 2026"
+      - title: "Venezuela after the extraction of Nicolás Maduro"
+        appearances:
+          - outlet: "La Plaza de Toro"
+            url: "https://open.spotify.com/episode/1628HWEnS2VIkDteCzlylW?si=2Z0qAm0cT1-_hNBYlSql4w&ct=1600&nd=1&dlsi=7084e276a3de42a3"
+            note: "podcast"
+            date: "January 2026"
+          - outlet: "France24"
+            url: "https://www.youtube.com/watch?v=yJ7baDWE7WQ"
+            date: "January 2026"
+      - title: "Implications of the extraction of Nicolás Maduro for Mexico"
+        appearances:
+          - outlet: "El Universal"
+            url: "https://www.eluniversal.com.mx/nacion/mexico-debe-dar-prioridad-a-la-negociacion-del-t-mec-dicen-especialistas-en-medio-de-crisis-por-venezuela/"
+            date: "January 2026"
+      - title: "Exit options for Nicolás Maduro in Venezuela (with Andrés Oppenheimer)"
+        date: "November 2025"
+        appearances:
+          - outlet: "Miami Herald"
+            url: "https://www.miamiherald.com/news/local/news-columns-blogs/andres-oppenheimer/article313026076.html"
+          - outlet: "El Nuevo Herald"
+            url: "https://www.elnuevoherald.com/opinion-es/opin-col-blogs/andres-oppenheimer-es/article312995452.html"
+          - outlet: "Diario Reforma"
+            url: "https://www.reforma.com/aplicacioneslibre/preacceso/articulo/default.aspx?__rval=1&urlredirect=https://busquedas.gruporeforma.com/buscar/reforma/documentos/VisorArticulos.aspx?idComptto=6&sIdIdentificadorParm=8s299872d&idproducto=3&id=303630&tipoElemento=/editoriales/&text=oppenheimer&imgUrl=https://www.gruporeforma.com/Opinion/Autor/447_perfilArtOCNRM.jpg"
+          - outlet: "Confidencial Nicaragua"
+            url: "https://confidencial.digital/en/english/an-exit-plan-for-nicolas-maduro-from-venezuela/"
+          - outlet: "Estadão"
+            url: "https://www.estadao.com.br/internacional/andres-oppenheimer/trump-deveria-oferecer-este-plano-de-saida-para-nicolas-maduro-na-venezuela/?srsltid=AfmBOoqmkxXAag7UXfsEfTpE-Tc7eEfjL9zD82szes_vwnSVXCAUw8PP"
+      - title: "Venezuelan 2024 election results"
+        appearances:
+          - outlet: "France24"
+            url: "https://www.youtube.com/watch?v=dD0yZOgPzlw&list=PLgETi64bAeW7ttmHdzdZFHPEV7xfmq-wN&index=3"
+            date: "August 2024"
+  - id: research
+    topic: "Other research"
+    entries:
+      - title: "Climate matching in refugee settlement choices"
+        about: migration
+        appearances:
+          - outlet: "The Policy Lab"
+            url: "https://open.spotify.com/episode/7fKj7ltarLn8YW4VjhnkM2?si=iMdi_JZJSLuphT_8EItbsQ&nd=1&dlsi=a4cb2dcfd30b41d7"
+            note: "podcast"
+            date: "October 2025"
+      - title: "The effect of the Mexican Drug War on local exports"
+        appearances:
+          - outlet: "Faculti"
+            url: "https://faculti.net/export-side-effects-of-wars-on-organized-crime"
+            date: "October 2023"
+  - id: host
+    topic: "As interviewer"
+    entries:
+      - title: "Bruce Bueno de Mesquita and Alastair Smith on political favoritism and regime stability"
+        url: "https://growthlab.hks.harvard.edu/political-favoritism-and-regime-stability-why-bad-policy-almost-always-good-politics"
+        date: "November 2022"
+      - title: "Chris Blattman on his book *Why We Fight*"
+        url: "https://www.youtube.com/watch?v=PoM_x-kvSFs"
+        date: "July 2022"
+  - id: energy
+    topic: "Energy in Venezuela"
+    entries:
+      - title: "Social and political effects of the blackouts in Venezuela"
+        appearances:
+          - outlet: "Harvard's ReVista"
+            url: "https://www.youtube.com/watch?v=0NJRaCBpRlg"
+            date: "April 2020"
+      - title: "Will an OPEC oil cut help Venezuela and Ecuador?"
+        appearances:
+          - outlet: "Interamerican Dialogue's Energy Advisor"
+            url: "https://www.dropbox.com/s/pznifms9pkykpip/08_Dialogue.pdf?dl=0"
+            date: "October 2016"

@@ -42,6 +42,8 @@ permalinks:
   categories: '/category/:slug/'
   publication_types: '/publication-type/:slug/'
 disableAliases: true
+# The home page is the whole site: no tag, category or publication-type listing pages.
+disableKinds: [taxonomy, term]
 outputs:
   home: [HTML, RSS, JSON, WebAppManifest, headers, redirects]
   section: [HTML, RSS]

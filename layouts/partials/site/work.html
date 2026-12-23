@@ -1,0 +1,31 @@
+{{- $it := .it -}}
+{{- $id := .id -}}
+<article class="work">
+  {{- if or $it.status $it.venue }}
+  <p class="work__venue">
+    {{- with $it.status }}<span class="tag">{{ . }}</span>{{ end -}}
+    {{- with $it.venue }}<span class="venue">{{ . | markdownify }}</span>{{ end -}}
+    {{- with $it.year }}<span class="year">{{ . }}</span>{{ end -}}
+  </p>
+  {{- end }}
+  <h4 class="work__title">{{ if $it.url }}<a href="{{ $it.url }}" target="_blank" rel="noopener">{{ $it.title | markdownify }}</a>{{ else }}{{ $it.title | markdownify }}{{ end }}</h4>
+  {{- with $it.coauthors }}
+  <p class="work__by">with {{ . }}</p>
+  {{- end }}
+  {{- if or $it.abstract $it.links $it.media }}
+  <div class="work__actions">
+    {{- if $it.abstract }}
+    <button type="button" class="toggle" aria-expanded="false" aria-controls="abs-{{ $id }}">Abstract <svg class="icon"><use href="#i-chevron"/></svg></button>
+    {{- end }}
+    {{- range $it.links }}
+    <a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>
+    {{- end }}
+    {{- with $it.media }}
+    <a class="jump" href="#media-{{ .topic }}" data-related="{{ .topic }}" data-related-title="{{ $it.title }}">{{ .label }} <svg class="icon"><use href="#i-arrow"/></svg></a>
+    {{- end }}
+  </div>
+  {{- end }}
+  {{- with $it.abstract }}
+  <div class="work__abstract" id="abs-{{ $id }}"><p>{{ . | markdownify }}</p></div>
+  {{- end }}
+</article>
