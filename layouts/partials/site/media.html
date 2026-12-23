@@ -1,0 +1,36 @@
+{{- $d := site.Data.media -}}
+{{- $shown := 6 -}}
+<section class="section" id="opinion" aria-labelledby="media-h">
+  <div class="wrap section__grid">
+    <div class="section__label">
+      <h2 id="media-h">Media and opinion</h2>
+      <ul class="toc">
+        <li><a href="#opinion-articles"><span>Opinion articles</span><span class="n">{{ len $d.opinion }}</span></a></li>
+        <li><a href="#interviews"><span>Interviews and media</span><span class="n">{{ len $d.interviews }}</span></a></li>
+      </ul>
+    </div>
+    <div class="section__body columns">
+      {{- range $col := slice (dict "id" "opinion-articles" "title" "Opinion articles" "items" $d.opinion "noun" "articles") (dict "id" "interviews" "title" "Interviews and media" "items" $d.interviews "noun" "appearances") }}
+      {{- $rest := after $shown $col.items }}
+      <div class="group" id="{{ $col.id }}">
+        <h3>{{ $col.title }}</h3>
+        <ul class="clips">
+          {{- range first $shown $col.items }}
+          {{ partial "site/clip.html" . }}
+          {{- end }}
+        </ul>
+        {{- if $rest }}
+        <details class="more">
+          <summary>Show {{ len $rest }} earlier {{ $col.noun }} <svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <ul class="clips">
+            {{- range $rest }}
+            {{ partial "site/clip.html" . }}
+            {{- end }}
+          </ul>
+        </details>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+<li class="clip">
+  {{- if .title }}
+  <h4>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title | markdownify }}</a>{{ else }}{{ .title | markdownify }}{{ end }}</h4>
+  <p class="clip__meta">
+    {{- with .outlet }}{{ . }}<span class="dot">·</span>{{ end -}}
+    {{- range $i, $o := .outlets }}{{ if $i }}, {{ end }}<a href="{{ $o.url }}" target="_blank" rel="noopener">{{ $o.name | markdownify }}</a>{{ end -}}
+    {{- if .outlets }}<span class="dot">·</span>{{ end -}}
+    {{- if eq .kind "Podcast" }}Podcast<span class="dot">·</span>{{ end -}}
+    {{ .date }}</p>
+  {{- else }}
+  <h4>{{ range $i, $o := .outlets }}{{ if $i }}, {{ end }}<a href="{{ $o.url }}" target="_blank" rel="noopener">{{ $o.name | markdownify }}</a>{{ end }}</h4>
+  <p class="clip__meta">{{ .date }}</p>
+  {{- end }}
+</li>

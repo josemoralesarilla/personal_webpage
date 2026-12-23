@@ -1,0 +1,75 @@
+# Who the site is about: header, biography, side facts, links and contact details.
+name: "Jose Morales-Arilla"
+role: "Research Professor"
+institution: "Tecnológico de Monterrey"
+description: "Studying the political economy behind some of today’s most pressing development issues."
+cv: "uploads/resume.pdf"
+
+# Biography paragraphs (markdown). The first one is set larger.
+bio:
+  - >-
+    I am a Research Professor at Tecnologico de Monterrey's [Graduate School of Government and
+    Public Transformation](https://egobiernoytp.tec.mx/es), and Fellow at the [BBVA-TEC Center for
+    Trade Policy and Global Value Chains in North
+    America](https://egobiernoytp.tec.mx/es/noticias/el-centro-bbva-tec-celebra-su-primer-workshop-sobre-politica-comercial-y-cadenas-globales).
+    My fields of research are Political Economy and Economic Development. My work leverages advanced
+    quantitative methods to study the political causes and consequences of some of today's most
+    pressing development issues - inequality, violence, trade, migration and growth.
+  - >-
+    I have a PhD in Public Policy (Economics Track) from Harvard University, and pursued
+    postdoctoral research at [Princeton Politics](https://politics.princeton.edu/) and Harvard's
+    [Growth Lab](https://growthlab.cid.harvard.edu/). Previously, I was an Assistant Professor in
+    [Texas A&M's Bush School of Government and Public Service](https://bush.tamu.edu/).
+
+interests:
+  - "Comparative Political Economy"
+  - "Economic Development"
+  - "International Trade"
+  - "Latin America"
+
+education:
+  - degree: "PhD in Public Policy"
+    institution: "Harvard University"
+    year: "2022"
+  - degree: "Masters in Public Administration in International Development"
+    institution: "Harvard University"
+    year: "2012"
+  - degree: "Bachelor of Arts in Economics"
+    institution: "Universidad Católica Andrés Bello"
+    year: "2009"
+
+links:
+  - label: "Google Scholar"
+    url: "https://scholar.google.com/citations?user=YwTag-gAAAAJ&hl=en"
+  - label: "Twitter"
+    url: "https://twitter.com/JoseMoralesA"
+  - label: "GitHub"
+    url: "https://github.com/josemoralesarilla"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/josemoralesarilla/"
+
+contact:
+  email: "josemoralesarilla@tec.mx"
+  address:
+    - "Av. Revolucion 756"
+    - "Benito Juarez, CDMX 03700"
+    - "Mexico"
+  zoom: "https://itesm.zoom.us/s/5158889406"
+
+# Three recent pieces shown under the biography. Swap freely.
+highlights:
+  - kind: "Book"
+    source: "Cambridge University Press"
+    date: "2026"
+    title: "From Collective Punishment to Constraints on Authority: Rethinking the Impact of US Sanctions on Venezuela"
+    url: "https://www.cambridge.org/core/elements/from-collective-punishment-to-constraints-on-authority/DC9C90202711E87EFF4E39CE38F30AE6"
+  - kind: "Article"
+    source: "American Journal of Political Science"
+    date: "2026"
+    title: "Captured participatory institutions: Theory and evidence from Venezuela's Consejos Comunales"
+    url: "https://doi.org/10.1111/ajps.70077"
+  - kind: "Op-ed"
+    source: "The New York Times"
+    date: "December 2025"
+    title: "Trump Picked This Fight With Maduro. He Can’t Back Down."
+    url: "https://www.nytimes.com/2025/12/10/opinion/trum-maduro-venezuela.html"
