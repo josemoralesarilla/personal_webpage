@@ -24,7 +24,7 @@ design:
 ---
 
 ### Diversificación productiva en México: Comercio, inversión y capacidad industrial
-Center for Trade Policy and Global Value Chains in North America (CEPCAN), Tec de Monterrey - Draft, 2026 - With Alvaro Morales and Ana Ibarra ([Companion data tool](https://brujula.montelva.ai/))
+Center for Trade Policy and Global Value Chains in North America (CEPCAN), Tec de Monterrey - Draft, 2026 - With Alvaro Morales and Ana Ibarra ([Companion data tool: Brújula Económica](https://brujula.montelva.ai/))
 
 ### [Monitoreo económico de alta resolución en El Salvador: Estimación oportuna del crecimiento del PIB y su desagregación espacial](https://egobiernoytp.tec.mx/sites/default/files/2026-07/monitoreo_economico_alta_resolucion_salvador.pdf)
 Escuela de Gobierno y Transformación Pública, Tec de Monterrey - July 2026
@@ -84,7 +84,7 @@ CGD Working Papers, Harvard University - September, 2012
 Harvard Kennedy School - May, 2012 ([Policy Brief](https://www.dropbox.com/s/0sb8qomtvplyu4w/Policy%20Brief%20-%20Barrios%20and%20Morales%20-%20Rethinking%20the%20Taboo.pdf?dl=0))
 
 ### Policy-oriented data visualization tools:
-- [Brújula](https://brujula.montelva.ai/): Companion data tool to the report on productive diversification in Mexico (in progress, with Alvaro Morales and Ana Ibarra)
+- [Brújula Económica](https://brujula.montelva.ai/): Companion data tool to the report on productive diversification in Mexico (in progress, with Alvaro Morales and Ana Ibarra)
 - [Metroverse](https://metroverse.cid.harvard.edu/)
 - [The Atlas of Economic Complexity](https://atlas.cid.harvard.edu/)
 - Subnational Atlases of Economic Complexity: [Colombia](http://datlascolombia.com/), [Peru](http://acomplexperu.concytec.gob.pe/) and [Mexico](https://datos.gob.mx/complejidad/#/downloads?locale=es-mex).
