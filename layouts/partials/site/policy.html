@@ -42,7 +42,7 @@
               {{- with .links }}
               <p class="tool__links">{{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>{{ end }}</p>
               {{- end }}
-              {{- if and .url (not .description) (not .links) }}
+              {{- if and .url (not .links) }}
               <p class="tool__links"><a href="{{ .url }}" target="_blank" rel="noopener">Open the tool</a></p>
               {{- end }}
             </div>

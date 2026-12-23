@@ -1,6 +1,8 @@
 # Research papers, in the order they appear on the page.
 # Fields: title, url (optional), status (Accepted | Revise and resubmit), venue, year,
-# coauthors, links (label + url) and abstract. Leave out what does not apply.
+# coauthors, links (label + url), media and abstract. Leave out what does not apply.
+# media: {topic, label} adds a link that jumps to the Media section and marks the pieces
+# whose topic in media.yaml is the same value.
 groups:
   - id: publications
     title: "Publications"
@@ -69,6 +71,14 @@ groups:
         venue: "Cambridge University Press"
         year: "2026"
         coauthors: "Miguel Angel Santos and Zinedine Partipilo Cornielles"
+        links:
+          - label: "Response to comments (English)"
+            url: "https://drive.google.com/file/d/1ygkveL9ZqWRpHLHFRBFb5hcCei3_wSs4/view?usp=sharing"
+          - label: "Response to comments (Spanish)"
+            url: "https://drive.google.com/file/d/11Nh65GTCBxm4C4DE-NU4CDXQ8GH50FmD/view?usp=sharing"
+        media:
+          topic: sanctions
+          label: "Related interviews"
         abstract: >-
           This Element critically examines the claim that United States economic sanctions on Venezuela
           constituted 'collective punishment' of the Venezuelan population, contributing significantly to
@@ -81,12 +91,6 @@ groups:
           implementation, contradicting narratives that attribute Venezuela's collapse primarily to
           external economic pressure. The Element provides a timeline of Venezuelan economic and political
           events around sanctions and a critical review of the literature on their economic effects.
-          ([Caracas Chronicles Interview](https://www.youtube.com/watch?v=QcjeMK-Ds14&t=341s)) | ([VPI TV
-          Interview](https://www.youtube.com/watch?v=fjUAXp9qg6w)) | ([Runrunes/TalCual/ElPitazo
-          Interview](https://x.com/RunRunesWeb/status/2059413125615550665) (Min 13:30)) | (Response note
-          to comments:
-          [English](https://drive.google.com/file/d/1ygkveL9ZqWRpHLHFRBFb5hcCei3_wSs4/view?usp=sharing) +
-          [Spanish](https://drive.google.com/file/d/11Nh65GTCBxm4C4DE-NU4CDXQ8GH50FmD/view?usp=sharing))
 
       - title: "Captured participatory institutions: Theory and evidence from Venezuela's Consejos Comunales"
         url: "https://doi.org/10.1111/ajps.70077"
@@ -103,7 +107,7 @@ groups:
           deliver both developmental gains and political rewards, radical patrons can force PIs to
           specialize only in political activities. We deploy our framework to study Venezuela's Communal
           Councils. Leveraging difference-in-differences analyses, an original survey of Council
-          participants, and 51 interviews with  government officials and grassroots Communal Council
+          participants, and 51 interviews with government officials and grassroots Communal Council
           members, we find that the Councils yielded both economic and political benefits during an early
           period marked by political stability and regime consolidation. However, as Venezuela's economic
           collapse pushed the country's increasingly survival-oriented government toward authoritarianism,
@@ -116,6 +120,9 @@ groups:
         url: "https://muse.jhu.edu/article/986022"
         venue: "Journal of Democracy"
         year: "2026"
+        media:
+          topic: transition
+          label: "Related op-eds and interviews"
         abstract: >-
           Maduro’s capture in January 2026 makes Venezuela’s transitional-justice problem urgent: how to
           secure elite acquiescence without sacrificing truth, accountability, reparation, and
@@ -125,8 +132,7 @@ groups:
           would validate repression and shield perpetrators. Drawing on the cases of Spain, Chile,
           Argentina, South Africa, Egypt, and Iraq, this essay proposes a differentiated amnesty that
           sorts actors by crime severity and strategic importance, along four pathways: exile, exceptions,
-          truth, and prosecution. ([Review of Democracy
-          Interview](https://revdem.ceu.edu/2026/05/11/democracy-authoritarianism-venezuela/))
+          truth, and prosecution.
 
       - title: "Escaping from hardship, searching for comfort: Climate matching in refugees' destination choices"
         url: "https://www.sciencedirect.com/science/article/abs/pii/S0304387825000513"
@@ -138,8 +144,9 @@ groups:
             url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4998777"
           - label: "Blog EGTP"
             url: "https://egobiernoytp.tec.mx/es/blog/clima-brujula-migracion-refugiados-venezolanos"
-          - label: "The Policy Lab Podcast"
-            url: "https://open.spotify.com/episode/7fKj7ltarLn8YW4VjhnkM2?si=iMdi_JZJSLuphT_8EItbsQ&nd=1&dlsi=c5f6f4b56f3d45ba"
+        media:
+          topic: migration
+          label: "Related media"
         abstract: >-
           Do refugees settle in destinations that are ecologically similar to their origins? We assess the
           relevance of "climate matching" theories of migration for Venezuelan refugees in South America.
@@ -154,6 +161,9 @@ groups:
         url: "https://www.journals.uchicago.edu/doi/10.1086/732950"
         venue: "Journal of Politics"
         year: "2025"
+        links:
+          - label: "Preprint"
+            url: "https://josemoralesarilla.com/uploads/paper_04_HCR.pdf"
         abstract: >-
           Aiming to stimulate local electoral support, presidential candidates often devote their scarce
           time to visiting local communities. Comparing visited and non-visited communities to assess the
@@ -166,7 +176,6 @@ groups:
           concentrate for the 2013 election, and are contingent to low-priority environments, suggesting
           that visits operate as substitutes of other campaign interventions. Overall, results suggest
           that visits affected electoral outcomes by locally enhancing access to information about HCR.
-          ([Preprint](https://josemoralesarilla.com/uploads/paper_04_HCR.pdf))
 
       - title: "Transparent corruption: The effect of illicit connections and trusted references on the demand for bureaucratic intermediation"
         url: "https://www.cambridge.org/core/journals/journal-of-experimental-political-science/article/transparent-corruption-the-effect-of-illicit-connections-and-trusted-references-on-the-demand-for-bureaucratic-intermediation/9A8AE3B8DC397E55B8931B257795741E"
@@ -210,6 +219,9 @@ groups:
         venue: "Economics and Politics"
         year: "2024"
         coauthors: "Sebastián Bustos"
+        links:
+          - label: "Preprint"
+            url: "https://josemoralesarilla.com/uploads/paper_02_AMLO.pdf"
         abstract: >-
           Do gains from globalization erode support for economic nationalism? We implement a shift-share
           strategy to study how NAFTA-enhanced local access to US-markets affected Mexican demands for
@@ -219,7 +231,6 @@ groups:
           integration played a salient role. Our findings are robust to controls for import competing
           pressures from NAFTA and the China Shock. AMLO's 2006 protectionist platform likely cost him
           that year's election, and campaign media strategies in 2012 map to this earlier backlash.
-          ([Preprint](https://josemoralesarilla.com/uploads/paper_02_AMLO.pdf))
 
       - title: "Export side effects of wars on organized crime: The case of Mexico"
         url: "https://www.sciencedirect.com/science/article/abs/pii/S0022199623000612"
@@ -411,13 +422,22 @@ groups:
           their patrons after coalition-shaping policies induced by worsening economic conditions.
 
   - id: chapters
-    title: "Book chapters and conference papers"
+    title: "Book chapters, conference papers and teaching case studies"
     items:
+      - title: "Defying the odds: María Corina Machado and Venezuela's 2024 Election"
+        url: "https://case.hks.harvard.edu/defying-the-odds-maria-corina-machado-and-venezuela-s-2024-election/"
+        venue: "Harvard Kennedy School Teaching Case Study"
+        year: "2026"
+        coauthors: "Bethany Romano and Dan Levy (faculty lead)"
+
       - title: "Economic Development in Historical Political Economy"
         url: "https://academic.oup.com/edited-volume/44005/chapter-abstract/396764599?redirectedFrom=fulltext"
         venue: "The Oxford Handbook of Historical Political Economy"
         year: "2022"
         coauthors: "Joan Ricart-Huguet and Leonard Wantchekon"
+        links:
+          - label: "Preprint"
+            url: "https://josemoralesarilla.com/uploads/paper_06_hpechapter.pdf"
         abstract: >-
           Understanding the primary causes of human prosperity is one of the most important endeavors of
           social scientists. Much research in the 20th century followed a neo-classical approach which
@@ -431,12 +451,14 @@ groups:
           explanations focused on state capacity and state-led development have been largely overlooked by
           many historical political economists. A better understanding of the state should help scholars
           identify paths to break away from the low-growth equilibrium of less-developed countries.
-          ([Preprint](https://josemoralesarilla.com/uploads/paper_06_hpechapter.pdf))
 
       - title: "Is remote work in high demand? Evidence from job postings during COVID-19"
         url: "https://dl.acm.org/doi/10.1145/3460112.3471984"
         venue: "ACM's COMPASS 2021 Papers and Proceedings"
         coauthors: "Carlos Daboín"
+        links:
+          - label: "Preprint"
+            url: "https://josemoralesarilla.com/uploads/paper_05_Covid.pdf"
         abstract: >-
           As the COVID-19 pandemic pushed firms to comply with social distancing guidelines, the relative
           demand for work that could be performed from home was expected to increase. However, while
@@ -446,4 +468,14 @@ groups:
           by the recomposition of the labor market across economic sectors. The underperformance of
           postings for “remotable” jobs during the pandemic is concentrated in essential occupations and
           occupations with high returns to experience.
-          ([Preprint](https://josemoralesarilla.com/uploads/paper_05_Covid.pdf))
+
+      - title: "Improving Worker Safety in the Era of Machine Learning"
+        url: "https://www.hbs.edu/faculty/Pages/item.aspx?num=53417"
+        venue: "Harvard Business School Teaching Case Study"
+        year: "2017"
+        coauthors: "Michael Toffel, Dan Levy and Matthew Johnson"
+        links:
+          - label: "Part A"
+            url: "https://www.hbs.edu/faculty/Pages/item.aspx?num=53417"
+          - label: "Part B"
+            url: "https://www.hbs.edu/faculty/Pages/item.aspx?num=54394"

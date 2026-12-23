@@ -12,13 +12,16 @@
   {{- with $it.coauthors }}
   <p class="work__by">with {{ . }}</p>
   {{- end }}
-  {{- if or $it.abstract $it.links }}
+  {{- if or $it.abstract $it.links $it.media }}
   <div class="work__actions">
     {{- if $it.abstract }}
     <button type="button" class="toggle" aria-expanded="false" aria-controls="abs-{{ $id }}">Abstract <svg class="icon"><use href="#i-chevron"/></svg></button>
     {{- end }}
     {{- range $it.links }}
     <a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>
+    {{- end }}
+    {{- with $it.media }}
+    <a class="jump" href="#media-{{ .topic }}" data-related="{{ .topic }}" data-related-title="{{ $it.title }}">{{ .label }} <svg class="icon"><use href="#i-arrow"/></svg></a>
     {{- end }}
   </div>
   {{- end }}

@@ -27,6 +27,46 @@
     });
   }
 
+  // A paper's "Related ..." link goes to the Media section and marks the matching pieces.
+  var note = document.querySelector('[data-related-note]');
+
+  function clearRelated() {
+    Array.prototype.forEach.call(document.querySelectorAll('.is-related'), function (el) {
+      el.classList.remove('is-related');
+    });
+    if (note) { note.hidden = true; }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-related]'), function (link) {
+    link.addEventListener('click', function (event) {
+      var topic = link.getAttribute('data-related');
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-topic="' + topic + '"]'));
+      if (!items.length) { return; }
+      event.preventDefault();
+      clearRelated();
+      items.forEach(function (el) {
+        el.classList.add('is-related');
+        var hidden = el.closest('details');
+        if (hidden) { hidden.open = true; }
+      });
+      if (note) {
+        note.querySelector('cite').textContent = link.getAttribute('data-related-title');
+        note.hidden = false;
+      }
+      var top = Math.min.apply(null, items.map(function (el) {
+        return el.getBoundingClientRect().top + window.pageYOffset;
+      }));
+      if (window.history && history.pushState) { history.pushState(null, '', '#media-' + topic); }
+      // Keep the section heading in view when the first marked piece sits near it.
+      var section = document.getElementById('opinion');
+      var limit = section ? section.getBoundingClientRect().top + window.pageYOffset - 92 : 0;
+      window.scrollTo(0, Math.max(limit, top - Math.round(window.innerHeight * 0.3)));
+    });
+  });
+
+  var clear = document.querySelector('[data-related-clear]');
+  if (clear) { clear.addEventListener('click', clearRelated); }
+
   // Mark the section in view in the top navigation.
   var links = {};
   Array.prototype.forEach.call(document.querySelectorAll('.nav a'), function (a) {

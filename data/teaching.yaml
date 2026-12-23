@@ -28,14 +28,6 @@ courses:
     links:
       - label: "Syllabus"
         url: "https://docs.google.com/document/d/1AWB7FZX8AXC0EiEjMyeKXUWybyIC6Jge/edit?usp=sharing&ouid=101452497740655709687&rtpof=true&sd=true"
-  - title: "Defying the odds: María Corina Machado and Venezuela's 2024 Election"
-    group: "Teaching case studies"
-    role: "Co-author"
-    institution: "Harvard Kennedy School Teaching Case Study"
-    term: "January 2026"
-    links:
-      - label: "Case Study Materials"
-        url: "https://case.hks.harvard.edu/defying-the-odds-maria-corina-machado-and-venezuela-s-2024-election/"
   - title: "Capstone Seminar in International Affairs"
     topic: "Economic integration of Venezuelan Refugees in Ecuador and Peru"
     code: "INTA670"
@@ -117,16 +109,6 @@ courses:
     links:
       - label: "Syllabus"
         url: "https://josemoralesarilla.com/uploads/teach_01_syllabus_dev309.pdf"
-  - title: "Improving Worker Safety in the Era of Machine Learning"
-    group: "Teaching case studies"
-    role: "Co-author"
-    institution: "Harvard Business School Teaching Case Study"
-    term: "April 2018"
-    links:
-      - label: "Part A"
-        url: "https://www.hbs.edu/faculty/Pages/item.aspx?num=53417"
-      - label: "Part B"
-        url: "https://www.hbs.edu/faculty/Pages/item.aspx?num=54394"
   - title: "Political Economy"
     group: "Instructor"
     institution: "Universidad Católica Andrés Bello"
