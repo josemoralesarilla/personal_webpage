@@ -2,14 +2,14 @@
 # for each map before it is drawn.
 full:
   wide: 1115 / 520
-  tall: 482 / 590
+  tall: 483 / 590
   works: 55
   links: 75
 research:
   wide: 885 / 443
   tall: 390 / 493
   works: 33
-  links: 45
+  links: 46
 policy:
   wide: 968 / 446
   tall: 408 / 481
