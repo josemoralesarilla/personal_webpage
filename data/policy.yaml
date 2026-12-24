@@ -1,6 +1,7 @@
 # Policy reports (newest first) and data tools.
-# map: places a report on the research map (/research-map/): key, theme (an id from data/research_map.yaml)
-# and where (places it is about). A report with status: "Draft" is drawn as in progress.
+# map: places a report on the research maps and sets its topic: key (also the report's address on the
+# page, #w-key), theme (an id from data/research_map.yaml) and where (places it is about). A report
+# with status: "Draft" is drawn as in progress. After changes, run python3 tools/research-map/make_map.py.
 reports:
   - title: "Diversificación productiva en México: Comercio, inversión y capacidad industrial"
     map: {key: mexico-diversification, theme: growth, where: [Mexico]}
@@ -12,12 +13,22 @@ reports:
     links:
       - label: "Companion data tool: Brújula Económica"
         url: "https://brujula.montelva.ai/"
+  - title: "Mexico Private Country Sector Diagnostic: Sector assessment of the Mexican autoparts industry"
+    map: {key: autoparts, theme: growth, where: [Mexico]}
+    publisher: "International Finance Corporation"
+    date: "2026"
+    year: "2026"
   - title: "Monitoreo económico de alta resolución en El Salvador: Estimación oportuna del crecimiento del PIB y su desagregación espacial"
     map: {key: salvador-nowcasting, theme: data, where: [El Salvador]}
     url: "https://egobiernoytp.tec.mx/sites/default/files/2026-07/monitoreo_economico_alta_resolucion_salvador.pdf"
     publisher: "Escuela de Gobierno y Transformación Pública, Tec de Monterrey"
     date: "July 2026"
     year: "2026"
+  - title: "Niveles de precios y distorsiones de mercado: Determinantes del costo de vida en El Salvador"
+    map: {key: salvador-prices, theme: growth, where: [El Salvador]}
+    publisher: "Escuela de Gobierno y Transformación Pública, Tec de Monterrey"
+    date: "2025"
+    year: "2025"
   - title: "La Complejidad Económica de El Salvador: Usando proximidades tecnológicas para identificar oportunidades de diversificación productiva"
     map: {key: salvador-complexity, theme: growth, where: [El Salvador]}
     url: "https://egobiernoytp.tec.mx/sites/default/files/2024-07/2024-06-wp1-complejidad-economica-el-salvador_1.pdf"

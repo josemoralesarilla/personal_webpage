@@ -3,8 +3,11 @@
 # coauthors, links (label + url), media and abstract. Leave out what does not apply.
 # media: {topic, label} adds a link that jumps to the Media section and marks the pieces
 # whose topic in media.yaml is the same value.
-# map: places the entry on the research map (/research-map/): key (a short id), theme (an id from
-# data/research_map.yaml), where (places it is about), and optionally year or go (the card's link text).
+# award: {name, by, year} adds a line under the entry; the same award is listed in data/awards.yaml.
+# map: places the entry on the research maps and sets its topic: key (a short id, also the entry's
+# address on the page, #w-key), theme (an id from data/research_map.yaml), where (places it is about),
+# and optionally year or go (the card's link text). After changing titles, statuses or map tags, run
+# python3 tools/research-map/make_map.py (see README).
 groups:
   - id: publications
     title: "Publications"
@@ -148,6 +151,10 @@ groups:
         venue: "Journal of Development Economics"
         year: "2025"
         coauthors: "Diego Martin and Alvaro Morales"
+        award:
+          name: "Most Influential Publication in the Faculty of Social Science"
+          by: "Tecnológico de Monterrey"
+          year: "2025"
         links:
           - label: "Preprint"
             url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4998777"
@@ -444,6 +451,24 @@ groups:
           greatest for high-spending agencies, and firms affiliated with the military and with Nicolas
           Maduro gained access to government contracts. Downstream agents seem to share the fortunes of
           their patrons after coalition-shaping policies induced by worsening economic conditions.
+
+  - id: work-in-progress
+    title: "Work in progress"
+    items:
+      - title: "Favoritism during calamities: Theory and global evidence from natural disasters"
+        map: {key: calamities, theme: autocracy, where: [Global]}
+      - title: "Defend the palace: Autocratic favors towards and within capital cities"
+        map: {key: capital-cities, theme: autocracy}
+      - title: "Elite redistribution as crisis management: How rents were spread during Venezuela's collapse"
+        map: {key: elite-redistribution, theme: autocracy, where: [Venezuela]}
+      - title: "Participatory institutions as usurpation devices: The case of Venezuela's Consejos Comunales"
+        map: {key: usurpation-devices, theme: autocracy, where: [Venezuela]}
+      - title: "Disappointment or alienation: Individual preferences and behavior after voting on Hugo Chávez"
+        map: {key: after-chavez, theme: autocracy, where: [Venezuela]}
+      - title: "Refugee shocks and the diffusion of organized crime: Evidence from Tren de Aragua in Latin America"
+        map: {key: tren-de-aragua, theme: migration, where: [Venezuela, Latin America]}
+      - title: "Cross-generation return migration: Evidence from Venezuela's refugee shock"
+        map: {key: return-migration, theme: migration, where: [Venezuela]}
 
   - id: chapters
     title: "Book chapters, conference papers and teaching case studies"

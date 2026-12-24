@@ -1,7 +1,9 @@
 {{- $d := site.Data.policy -}}
 {{- $shown := 8 -}}
 {{- $rest := after $shown $d.reports -}}
-<section class="section" id="policy" aria-labelledby="policy-h">
+{{- $themes := slice -}}
+{{- range $d.reports }}{{ with .map }}{{ $themes = $themes | append (dict "id" .theme) }}{{ end }}{{ end -}}
+<section class="section" id="policy" aria-labelledby="policy-h" data-topics="report">
   <div class="wrap section__grid">
     <div class="section__label">
       <h2 id="policy-h">Policy</h2>
@@ -9,8 +11,10 @@
         <li><a href="#reports"><span>Reports and policy papers</span><span class="n">{{ len $d.reports }}</span></a></li>
         <li><a href="#tools"><span>Data tools</span><span class="n">{{ len $d.tools }}</span></a></li>
       </ul>
+      <p class="filter-note" data-topics-note hidden><span data-topics-name></span> <button type="button" class="link-btn" data-topics-clear>Show all</button></p>
     </div>
     <div class="section__body">
+      {{ partial "site/topics.html" (dict "map" "policy" "noun" "report" "nouns" "reports" "themes" $themes) }}
       <div class="group" id="reports">
         <h3>Reports and policy papers</h3>
         <ol class="ledger">

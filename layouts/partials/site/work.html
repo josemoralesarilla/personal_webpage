@@ -1,16 +1,22 @@
 {{- $it := .it -}}
 {{- $id := .id -}}
-<article class="work">
-  {{- if or $it.status $it.venue }}
+<article class="work"{{ with $it.map }} id="w-{{ .key }}" data-theme="{{ .theme }}"{{ end }}>
+  {{- if or $it.status $it.venue $it.map }}
   <p class="work__venue">
-    {{- with $it.status }}<span class="tag">{{ . }}</span>{{ end -}}
-    {{- with $it.venue }}<span class="venue">{{ . | markdownify }}</span>{{ end -}}
-    {{- with $it.year }}<span class="year">{{ . }}</span>{{ end -}}
+    {{- if or $it.status $it.venue }}<span class="work__where">
+      {{- with $it.status }}<span class="tag">{{ . }}</span>{{ end -}}
+      {{- with $it.venue }}<span class="venue">{{ . | markdownify }}</span>{{ end -}}
+      {{- with $it.year }}<span class="year">{{ . }}</span>{{ end -}}
+    </span>{{ end -}}
+    {{- with $it.map }}{{ partial "site/topic-tag.html" .theme }}{{ end -}}
   </p>
   {{- end }}
   <h4 class="work__title">{{ if $it.url }}<a href="{{ $it.url }}" target="_blank" rel="noopener">{{ $it.title | markdownify }}</a>{{ else }}{{ $it.title | markdownify }}{{ end }}</h4>
   {{- with $it.coauthors }}
   <p class="work__by">with {{ . }}</p>
+  {{- end }}
+  {{- with $it.award }}
+  <p class="work__award"><span class="tag">Award</span>{{ .name }}<span class="dot">·</span>{{ .by }}, {{ .year }}</p>
   {{- end }}
   {{- if or $it.abstract $it.links $it.media }}
   <div class="work__actions">

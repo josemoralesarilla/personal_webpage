@@ -3,6 +3,11 @@
 // report) and its fill says where it stands (solid: published or accepted; ring with a dot: revise and
 // resubmit; hollow: working paper; dashed: in progress). The key under the map is also a filter, and the
 // timeline ends in pipeline columns.
+// A page that lists the works itself can work with the map (data built with embed: true). The map's box
+// then sends three events: "rmap:select" when the reader selects a mark (detail.key; call preventDefault()
+// and no card opens), "rmap:theme" when they select a theme (detail.theme, an id or null), and "rmap:ready"
+// after each drawing. The page can call box.rmapTheme(id or null) to show one theme, and
+// box.rmapPoint(key or null) to point at a work.
 // research-map: draws the map that build.py lays out. build.py puts the data and the styles into this
 // file (the two placeholders below) and writes the result to site/research-map.js.
 // Each theme is a bubble and each paper a dot (filled: published; hollow: working paper). Pointing at a
@@ -15,11 +20,14 @@
 // wide box shows the map and the timeline side by side, and what you point at shows in both. A narrow screen (a phone) gets the
 // same map turned on its side: themes stacked down the page, years running down the timeline.
 (function () {
-  var D = /*DATA*/null, CSS = /*CSS*/"";
-  if (!D) return;
+  var ALL = /*DATA*/null, CSS = /*CSS*/"";
+  if (!ALL) return;
   var script = document.currentScript;
   // images sit next to this file, wherever the page that shows the map is
   var here = script && script.src ? script.src.replace(/[^\/]*([?#].*)?$/, "") : "";
+  // local: one file can carry several maps; a map with a name is drawn only in a box that asks for it,
+  // <div data-research-map="name"> (the lines below, down to the closing of this loop, are one map)
+  (ALL.length === undefined ? [ALL] : ALL).forEach(function (D) {
 
   // the map goes into the first empty <div data-research-map></div> on the page; without one, where
   // this script sits in the page, or at the end of the page if the script sits in <head>
@@ -56,8 +64,15 @@
     };
     // local: the five kinds of mark, in the order of the key
     var KINDS = [["pub", "Published", { st: "published" }], ["rr", "Revise and resubmit", { st: "rr" }], ["wp", "Working paper", { st: "working" }],
-                 ["wip", "In progress", { st: "progress" }], ["pol", "Policy report", { st: "published", k: 1 }]];
-    var kindOf = function (f) { return f.k ? "pol" : f.st === "rr" ? "rr" : f.st === "working" ? "wp" : f.st === "progress" ? "wip" : "pub"; };
+                 ["wip", "In progress", { st: "progress" }], ["pol", "Policy report", { st: "published", k: 1 }], ["pold", "Draft report", { st: "progress", k: 1 }]];
+    var kindOf = function (f) { return f.k ? (f.st === "progress" ? "pold" : "pol") : f.st === "rr" ? "rr" : f.st === "working" ? "wp" : f.st === "progress" ? "wip" : "pub"; };
+    // local: tell the page; true when the page took the event over
+    var emit = function (name, detail) {
+      var e;
+      try { e = new CustomEvent(name, { detail: detail, bubbles: true, cancelable: true }); } catch (x) { return false; }
+      return !box.dispatchEvent(e);
+    };
+    var themeIndex = function (id) { for (var k = 0; k < T.length; k++) if (T[k].id === id) return k; return null; };
     // touch screens: a dot is smaller than a fingertip, so a tap opens the nearest dot within reach, and
     // the fake hover a browser sends after a tap is ignored
     var lastTouch = 0, touchy = navigator.maxTouchPoints > 0;
@@ -102,19 +117,20 @@
     var keyBar = function (host, panes) {
       var chips = [];
       var apply = function () {
-        chips.forEach(function (c) { c.b.setAttribute("aria-pressed", c.v === kind1); });
+        if (!D.embed) chips.forEach(function (c) { c.b.setAttribute("aria-pressed", c.v === kind1); });
         refresh.forEach(function (fn) { fn(); });
       };
       KINDS.forEach(function (k) {
         var n = D.papers.filter(function (f) { return kindOf(f) === k[0]; }).length;
         if (!n) return;
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "rmap-kb"; b.title = "Show only: " + k[1].toLowerCase();
+        var b = document.createElement(D.embed ? "span" : "button");  // local: embedded, the key only explains the marks
+        b.className = "rmap-kb";
+        if (!D.embed) { b.type = "button"; b.title = "Show only: " + k[1].toLowerCase(); }
         var g = el("svg", { class: "rmap-g", viewBox: "-11 -11 22 22", width: 15, height: 15, "aria-hidden": "true" }, b);
         glyph(g, k[2], "#4a5462");
         b.appendChild(document.createTextNode(k[1] + " "));
         b.appendChild(document.createElement("span")).textContent = n;
-        b.addEventListener("click", function (e) { e.stopPropagation(); kind1 = kind1 === k[0] ? "" : k[0]; apply(); });
+        if (!D.embed) b.addEventListener("click", function (e) { e.stopPropagation(); kind1 = kind1 === k[0] ? "" : k[0]; apply(); });
         host.appendChild(b); chips.push({ b: b, v: k[0] });
       });
       refresh = [function () { panes.forEach(function (q) { q.where(shown); }); }];
@@ -165,6 +181,14 @@
       if (D.where) box.insertBefore(whereBar(panes), host);
       cur.esc = function () { panes.forEach(function (q) { q.esc(); }); };
       cur.outside = function () { panes.forEach(function (q) { q.outside(); }); };
+      // local: the page's handles on this drawing
+      box.rmapTheme = function (id) { var k = id === null || id === undefined || id === "" ? null : themeIndex(id); panes.forEach(function (q) { q.peerTheme(k); }); };
+      box.rmapPoint = function (key) {
+        var i = -1;
+        D.papers.forEach(function (f, j) { if (f.id === key) i = j; });
+        panes.forEach(function (q) { q.point(i >= 0 ? i : null); });
+      };
+      emit("rmap:ready", {});
     };
 
     // one drawing: view "both" (the map, which switches to the timeline), "map" or "time". The card goes
@@ -257,6 +281,7 @@
         var best = -1, bd = (R * 3.2) * (R * 3.2);
         P.forEach(function (p, j) { var dx = p.x - pt.x, dy = p.y - pt.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = j; } });
         if (best < 0) return false;
+        if (emit("rmap:select", { key: P[best].f.id, title: P[best].f.t })) return true;  // local
         if (pinned === best) closePop(); else openPop(best);
         return true;
       };
@@ -277,6 +302,7 @@
         var to = themeOn === k ? null : k;
         setTheme(to);
         others(function (q) { q.peerTheme(to); });
+        emit("rmap:theme", { theme: to === null ? null : T[to].id });  // local
       };
       var haloEl = [];
       (L.halos || []).forEach(function (h, k) {
@@ -367,14 +393,17 @@
       P.forEach(function (p, i) {
         var c = T[p.theme].color;
         var g = el("g", { class: "rmap-node", transform: "translate(" + p.x + "," + p.y + ")", tabindex: 0, role: "button",
-                          "aria-label": p.f.t + (p.f.y ? " (" + p.f.y + ")" : "") }, nodeG);
+                          "data-key": p.f.id, "aria-label": p.f.t + (p.f.y ? " (" + p.f.y + ")" : "") }, nodeG);  // local: data-key
         el("circle", { class: "rmap-hit", r: R + 4 }, g);  // local: a target larger than the mark
         glyph(el("g", { class: "rmap-mark" }, g), p.f, c);
         if (net && p.f.n) el("text", { class: "rmap-name", y: R + 13 }, g).textContent = p.f.n;  // a few words under the dot
         // hover: the title at once; the card only on a click or tap
         g.addEventListener("mouseenter", function () { if (!fromTouch() && !grip) enter(i); });
         g.addEventListener("mouseleave", function () { if (!fromTouch() && !grip) leave(); });
-        var toggle = function () { if (pinned === i) closePop(); else openPop(i); };
+        var toggle = function () {
+          if (emit("rmap:select", { key: p.f.id, title: p.f.t })) return;  // local: the page shows the work itself
+          if (pinned === i) closePop(); else openPop(i);
+        };
         g.addEventListener("click", function (ev) { ev.stopPropagation(); toggle(); });
         g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
         p.g = g;
@@ -654,7 +683,8 @@
           '<div><span class="rmap-tag">' + p.ts.map(function (k) { return '<span><i style="background:' + esc(T[k].color) + '"></i>' + esc(T[k].name) + "</span>"; }).join(" \u00b7 ") + "</span>" +
           (u ? '<a class="rmap-t" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(f.t) + "</a>" : '<span class="rmap-t">' + esc(f.t) + "</span>") +
           (who ? '<div class="rmap-au">' + who + "</div>" : "") + '<div class="rmap-ve">' + stand + "</div>" +
-          (f.ps ? '<div class="rmap-ve">Working paper ' + esc(f.ps) + " \u2192 published " + esc(f.y) + "</div>" : "") + "</div></div>" +
+          (f.ps ? '<div class="rmap-ve">Working paper ' + esc(f.ps) + " \u2192 published " + esc(f.y) + "</div>" : "") +
+          (f.aw ? '<div class="rmap-aw">' + esc(f.aw) + "</div>" : "") + "</div></div>" +
           (f.s ? '<p class="rmap-s">' + esc(f.s) + "</p>" : f.ab ? '<p class="rmap-ab">' + esc(f.ab) + "</p>" : "") +
           (u || more.length ? '<p class="rmap-go">' + (u ? '<a class="rmap-main-link" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(f.go || (f.k ? "Read the report" : "Read the paper")) + " \u2197</a>" : "") + more.join("") + "</p>" : "");
         pop.hidden = false;
@@ -772,6 +802,11 @@
       api.peerUnpin = function () { held = null; if (pinned === null && themeOn === null) unfocus(); };
       api.peerTheme = function (k) { unfocus(); setTheme(k); };
       api.closePop = function () { closePop(); };
+      api.point = function (i) {  // local: the page points at a work (null: at none)
+        if (i === null) { nudge(null); if (pinned === null && themeOn === null && held === null) unfocus(); else hoverG.textContent = ""; return; }
+        if (pinned === null && themeOn === null && held === null) focus(i); else hoverLabel(P[i]);
+        nudge(i);
+      };
       api.where = function (ok) {
         P.forEach(function (p, i) {
           p.g.classList.toggle("rmap-out", !ok(p.f));
@@ -800,20 +835,23 @@
     if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else window.addEventListener("resize", fit);
   };
   var slot = function () {
-    var s = document.querySelectorAll("[data-research-map]");
+    var s = document.querySelectorAll(D.name ? '[data-research-map="' + D.name + '"]' : "[data-research-map]");
     for (var i = 0; i < s.length; i++) if (!s[i].dataset.rmapDone) return s[i];
     return null;
   };
   if (script && document.body && document.body.contains(script)) {
     var b = slot();
+    if (!b && D.name) return;  // local: no box asks for this map on this page
     if (!b) { b = document.createElement("div"); script.parentNode.insertBefore(b, script); }
     draw(b);
   } else {
     var later = function () {
       var b = slot();
+      if (!b && D.name) return;
       if (!b) { b = document.createElement("div"); document.body.appendChild(b); }
       draw(b);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", later); else later();
   }
+  });
 })();

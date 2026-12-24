@@ -5,7 +5,9 @@
 #   - a work has a stage (published, accepted, revise and resubmit, working paper, in progress)
 #     and a kind (research or policy report), which set the shape and fill of its mark;
 #   - the timeline ends in pipeline columns (Accepted, Working papers, In progress) and wraps lane names;
-#   - coauthors, extra links, a date and the card's link text are passed through to the card.
+#   - coauthors, extra links, a date, an award and the card's link text are passed through to the card;
+#   - a map can be built for a page that has its own list of the works (embed: true in the themes file):
+#     it has a plain key and no card text, and tells the page what the reader selects (see map.js).
 # make_map.py, next to this file, builds the map from the site's data files.
 """Build a research map: every paper a dot, grouped into the themes you name, linked to the papers
 that share its topic.
@@ -948,31 +950,31 @@ def build(papers_path, themes_path, out_dir, extra=None):
         rel = src.relative_to(home).as_posix()
         p["image"] = rel
         images.append((src, rel))
+    embed = bool(tdoc.get("embed"))  # local: drawn inside a page that lists the works itself
     data = dict(
         owner=pdoc.get("name") or "", style=layout, layouts=layouts,
-        themes=[dict(id=slug(t["name"]), name=t["name"], color=t.get("color") or COLORS[k % len(COLORS)])
+        **({"name": str(tdoc["map"])} if tdoc.get("map") else {}), **({"embed": 1} if embed else {}),
+        themes=[dict(id=str(t.get("id") or slug(t["name"])), name=t["name"], color=t.get("color") or COLORS[k % len(COLORS)])
                 for k, t in enumerate(themes)],
         papers=[dict(
+            id=p["key"],  # local: the page's name for the work
             t=plain(p["title"]), h=plain(p.get("handle")), a=[str(x) for x in p.get("authors") or []],
             v=plain(p.get("venue")), y=p["ylabel"], w=p["stage"] in ("rr", "working", "progress"),
             # local: stage and kind (the mark's fill and shape), and what the card shows besides the abstract
             st=p["stage"], **({"k": 1} if p["kind"] == "policy" else {}),
             **({"co": plain(p["coauthors"])} if p.get("coauthors") else {}),
             **({"d": plain(p["date"])} if p.get("date") else {}), **({"go": plain(p["go"])} if p.get("go") else {}),
+            **({"aw": plain(p["award"])} if p.get("award") else {}),
             **({"ln": [[plain(l.get("label")), str(l.get("url") or "").strip()] for l in p["links"] if l.get("url")]}
-               if p.get("links") else {}),
-            u=str(p.get("url") or "").strip(), s=plain(p.get("summary")), ab=trim(p.get("abstract")), f=p.get("image") or "",
+               if p.get("links") and not embed else {}),
+            u=str(p.get("url") or "").strip(), s=plain(p.get("summary")),
+            ab="" if embed else trim(p.get("abstract")), f=p.get("image") or "",
             th=p["theme"], **({"ts": p["themes"]} if len(p["themes"]) > 1 else {}),
             **({"ps": p["posted"]} if p["posted"] else {}), **({"n": tag(p)} if net else {}),
             **({"wh": p["where"]} if where and p["where"] else {})) for i, p in enumerate(papers)],
         links=E, **({"where": where} if where else {}),
     )
-    css = (HERE / "src" / "map.css").read_text(encoding="utf-8")
-    js = (HERE / "src" / "map.js").read_text(encoding="utf-8")
-    js = js.replace("/*DATA*/null", json.dumps(data, ensure_ascii=True, separators=(",", ":")), 1)
-    js = js.replace('/*CSS*/""', json.dumps(css, ensure_ascii=True), 1)
-    js = "// research-map " + VERSION + ", https://github.com/xuyiqing/research-map\n" + js
-    (out / "research-map.js").write_text(js, encoding="utf-8")
+    (out / "research-map.js").write_text(compose(data), encoding="utf-8")
     page = (HERE / "src" / "page.html").read_text(encoding="utf-8")
     esc = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     bold = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)  # **word** in the intro
@@ -990,6 +992,17 @@ def build(papers_path, themes_path, out_dir, extra=None):
     print(f"{len(papers)} works, {len(themes)} theme{'s' * (len(themes) != 1)}"
           f"{f' ({both} in more than one)' if both else ''}, {len(E)} links ({cross} across themes) -> "
           f"{out / 'index.html'} and {out / 'research-map.js'}")
+    return data  # local
+
+
+def compose(data):
+    """local: the map's script with its data and styles filled in. data: one map, or a list of maps that
+    one page shows (each goes into the box that names it: <div data-research-map="name">)."""
+    css = (HERE / "src" / "map.css").read_text(encoding="utf-8")
+    js = (HERE / "src" / "map.js").read_text(encoding="utf-8")
+    js = js.replace("/*DATA*/null", json.dumps(data, ensure_ascii=True, separators=(",", ":")), 1)
+    js = js.replace('/*CSS*/""', json.dumps(css, ensure_ascii=True), 1)
+    return "// research-map " + VERSION + ", https://github.com/xuyiqing/research-map\n" + js
 
 
 # the template's own demo: one page with a tab for each look, all from the same made-up papers. Fields:

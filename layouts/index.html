@@ -5,4 +5,7 @@
 {{ partial "site/policy.html" . }}
 {{ partial "site/teaching.html" . }}
 {{ partial "site/media.html" . }}
+{{ partial "site/awards.html" . }}
+{{ $maps := resources.Get "js/research-map-sections.js" | fingerprint }}
+<script src="{{ $maps.RelPermalink }}" defer></script>
 {{ end }}
