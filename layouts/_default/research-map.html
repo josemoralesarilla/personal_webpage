@@ -1,0 +1,91 @@
+{{ define "head" }}
+{{- /* The research map page. The drawing is assets/js/research-map.js, built from the data files by
+       tools/research-map/make_map.py; the list under it is rendered here from the same data files. */ -}}
+{{- $css := resources.Get "css/research-map.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+{{ define "main" }}
+{{- $m := site.Data.research_map -}}
+{{- $works := slice -}}
+{{- range $g := site.Data.research.groups -}}
+  {{- range $it := $g.items -}}
+    {{- with $it.map -}}
+      {{- $stage := "published" -}}
+      {{- if eq $g.id "revise-and-resubmit" }}{{ $stage = "rr" }}{{ else if eq $g.id "working-papers" }}{{ $stage = "working" }}{{ end -}}
+      {{- $s := lower (default "" $it.status) -}}
+      {{- if hasPrefix $s "accept" }}{{ $stage = "accepted" }}{{ else if hasPrefix $s "revise" }}{{ $stage = "rr" }}{{ else if hasPrefix $s "work" }}{{ $stage = "working" }}{{ end -}}
+      {{- $works = $works | append (dict "theme" .theme "kind" "research" "stage" $stage "title" $it.title "url" $it.url "venue" $it.venue "year" (int (default 0 (default .year $it.year)))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $it := site.Data.policy.reports -}}
+  {{- with $it.map -}}
+    {{- $stage := cond (eq (lower (default "" $it.status)) "draft") "progress" "published" -}}
+    {{- $works = $works | append (dict "theme" .theme "kind" "policy" "stage" $stage "title" $it.title "url" $it.url "venue" $it.publisher "date" $it.date "year" (int (default 0 $it.year))) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $it := $m.more -}}
+  {{- $works = $works | append (dict "theme" $it.theme "kind" (default "research" $it.kind) "stage" (default "published" $it.stage) "title" $it.title "url" $it.url "venue" (default $it.venue $it.publisher) "date" $it.date "year" (int (default 0 $it.year))) -}}
+{{- end -}}
+{{- $order := slice (dict "kind" "research" "stage" "accepted") (dict "kind" "research" "stage" "published") (dict "kind" "research" "stage" "rr") (dict "kind" "research" "stage" "working") (dict "kind" "research" "stage" "progress") (dict "kind" "policy" "stage" "progress") (dict "kind" "policy" "stage" "published") -}}
+<section class="mappage">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--rule">Research and policy writing <span class="dot">·</span> <span class="nowrap">{{ len $works }} works</span></p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ $m.intro }}</p>
+    <div class="mapbox" data-research-map></div>
+    <noscript><p class="mapnote">The map needs JavaScript to draw. The same works are listed below.</p></noscript>
+    <p class="mapnote">Links come from the words that titles and abstracts share, corrected by hand. <a href="#list">See the same works as a list</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="list" aria-labelledby="list-h">
+  <div class="wrap section__grid">
+    <div class="section__label">
+      <h2 id="list-h">By theme</h2>
+      <ul class="toc">
+        {{- range $t := $m.themes }}
+        <li><a href="#theme-{{ $t.id }}"><span>{{ $t.name }}</span><span class="n">{{ len (where $works "theme" $t.id) }}</span></a></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div class="section__body">
+      {{- range $t := $m.themes }}
+      {{- $tw := where $works "theme" $t.id }}
+      <div class="group" id="theme-{{ $t.id }}">
+        <h3><span class="swatch" style="background:{{ $t.color }}"></span>{{ $t.name }}</h3>
+        <ul class="mrows">
+          {{- range $o := $order }}
+          {{- range sort (where (where $tw "kind" $o.kind) "stage" $o.stage) "year" "desc" }}
+          <li class="mrow">
+            {{ partial "site/map-mark.html" (dict "color" $t.color "kind" .kind "stage" .stage) }}
+            <div>
+              <h4 class="mrow__title">{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title | markdownify }}</a>{{ else }}{{ .title | markdownify }}{{ end }}</h4>
+              <p class="mrow__meta">
+                {{- if eq .kind "policy" -}}
+                  {{ if eq .stage "progress" }}Draft policy report{{ else }}Policy report{{ end }}{{ with .venue }} · {{ . }}{{ end }}{{ if ne .stage "progress" }}{{ if .date }}, {{ .date }}{{ else if .year }}, {{ .year }}{{ end }}{{ end }}
+                {{- else if eq .stage "accepted" -}}
+                  Accepted{{ with .venue }} · <em>{{ . | markdownify }}</em>{{ end }}
+                {{- else if eq .stage "rr" -}}
+                  Revise and resubmit{{ with .venue }} · <em>{{ . | markdownify }}</em>{{ end }}
+                {{- else if eq .stage "working" -}}
+                  Working paper
+                {{- else if eq .stage "progress" -}}
+                  Work in progress
+                {{- else -}}
+                  {{ with .venue }}<em>{{ . | markdownify }}</em>{{ end }}{{ if and .venue .year }}, {{ end }}{{ with .year }}{{ . }}{{ end }}
+                {{- end -}}
+              </p>
+            </div>
+          </li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ $map := resources.Get "js/research-map.js" | fingerprint }}
+<script src="{{ $map.RelPermalink }}" defer></script>
+{{ end }}

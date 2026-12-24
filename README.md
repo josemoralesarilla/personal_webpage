@@ -12,6 +12,7 @@ The site is a single page built with [Hugo](https://gohugo.io/) and deployed by 
 | Opinion articles and interviews (grouped by topic) | `data/media.yaml` |
 | Bio, interests, education, contact, links, the "Recent" strip | `data/profile.yaml` |
 | The CV behind the CV button | `static/uploads/resume.pdf` |
+| The research map page (themes, links, work in progress) | `data/research_map.yaml`, then rebuild (see below) |
 | Page structure | `layouts/index.html` and `layouts/partials/site/` |
 | Look | `assets/css/site.css` |
 
@@ -19,6 +20,11 @@ Each data file starts with a short comment. To add an entry, copy one next to it
 its values; entries appear on the page in the order they have in the file.
 
 To preview locally, use Hugo extended 0.97.3 (the version in `netlify.toml`) and run `hugo server`.
+
+The research map at `/research-map/` draws every paper and report that has a `map:` tag. Its
+drawing is a generated file: after changing a title, abstract, status or `map:` tag, or anything in
+`data/research_map.yaml`, run `python3 tools/research-map/make_map.py` and commit the updated
+`assets/js/research-map.js` too. `tools/research-map/README.md` has the details.
 
 The Wowchemy modules are still imported in `config/_default/config.yaml` for the Netlify
 headers and the `/admin/` page; the home page no longer uses the Wowchemy widgets. The rest of

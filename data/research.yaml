@@ -3,11 +3,14 @@
 # coauthors, links (label + url), media and abstract. Leave out what does not apply.
 # media: {topic, label} adds a link that jumps to the Media section and marks the pieces
 # whose topic in media.yaml is the same value.
+# map: places the entry on the research map (/research-map/): key (a short id), theme (an id from
+# data/research_map.yaml), where (places it is about), and optionally year or go (the card's link text).
 groups:
   - id: publications
     title: "Publications"
     items:
       - title: "Overcoming remoteness: How isolation affects economic development, and what can be done about it"
+        map: {key: remoteness-book, theme: trade, where: [Global]}
         status: "Accepted"
         venue: "Cambridge University Press"
         coauthors: "Sebastián Bustos and Ricardo Hausmann"
@@ -30,6 +33,7 @@ groups:
           diversification and sustained prosperity.
 
       - title: "The Urban Inequality Dataset: A remote-sensing approach to economic disparities within cities"
+        map: {key: urban-inequality, theme: data, where: [Global]}
         status: "Accepted"
         venue: "Scientific Data"
         coauthors: "Ana Ibarra"
@@ -48,6 +52,7 @@ groups:
           economic activity is distributed within urban areas.
 
       - title: "Identifying Economic and Displacement Effects of US Sanctions: Subnational Evidence from Venezuela's Oil Producing Regions"
+        map: {key: sanctions-displacement, theme: sanctions, where: [Venezuela]}
         url: "https://egobiernoytp.tec.mx/sites/default/files/2026-08/Identifying_Economic_Migration_Effects_US.pdf"
         status: "Accepted"
         venue: "Latin American Policy"
@@ -67,6 +72,7 @@ groups:
           Venezuela’s economic and refugee crisis.
 
       - title: "From Collective Punishment to Constraints on Authority: Rethinking the Impact of US Sanctions on Venezuela"
+        map: {key: sanctions-book, theme: sanctions, where: [Venezuela], go: "Read the book"}
         url: "https://www.cambridge.org/core/elements/from-collective-punishment-to-constraints-on-authority/DC9C90202711E87EFF4E39CE38F30AE6"
         venue: "Cambridge University Press"
         year: "2026"
@@ -93,6 +99,7 @@ groups:
           events around sanctions and a critical review of the literature on their economic effects.
 
       - title: "Captured participatory institutions: Theory and evidence from Venezuela's Consejos Comunales"
+        map: {key: captured-councils, theme: autocracy, where: [Venezuela]}
         url: "https://doi.org/10.1111/ajps.70077"
         venue: "American Journal of Political Science"
         year: "2026"
@@ -117,6 +124,7 @@ groups:
           control.
 
       - title: "How to Secure Venezuelan Democracy"
+        map: {key: securing-democracy, theme: autocracy, where: [Venezuela], go: "Read the article"}
         url: "https://muse.jhu.edu/article/986022"
         venue: "Journal of Democracy"
         year: "2026"
@@ -135,6 +143,7 @@ groups:
           truth, and prosecution.
 
       - title: "Escaping from hardship, searching for comfort: Climate matching in refugees' destination choices"
+        map: {key: climate-matching, theme: migration, where: [Venezuela]}
         url: "https://www.sciencedirect.com/science/article/abs/pii/S0304387825000513"
         venue: "Journal of Development Economics"
         year: "2025"
@@ -158,6 +167,7 @@ groups:
           Venezuelans' settlement choices at both bilateral and destination levels.
 
       - title: "Opponent campaign visits in dominant party regimes"
+        map: {key: campaign-visits, theme: autocracy, where: [Venezuela]}
         url: "https://www.journals.uchicago.edu/doi/10.1086/732950"
         venue: "Journal of Politics"
         year: "2025"
@@ -178,6 +188,7 @@ groups:
           that visits affected electoral outcomes by locally enhancing access to information about HCR.
 
       - title: "Transparent corruption: The effect of illicit connections and trusted references on the demand for bureaucratic intermediation"
+        map: {key: transparent-corruption, theme: autocracy, where: [Venezuela]}
         url: "https://www.cambridge.org/core/journals/journal-of-experimental-political-science/article/transparent-corruption-the-effect-of-illicit-connections-and-trusted-references-on-the-demand-for-bureaucratic-intermediation/9A8AE3B8DC397E55B8931B257795741E"
         venue: "Journal of Experimental Political Science"
         year: "2025"
@@ -195,6 +206,7 @@ groups:
           when gestores are referred by trusted individuals.
 
       - title: "GLocal: A global development dataset of subnational administrative areas"
+        map: {key: glocal, theme: data, where: [Global]}
         url: "https://www.nature.com/articles/s41597-024-03539-y"
         venue: "Scientific Data"
         year: "2024"
@@ -215,6 +227,7 @@ groups:
           granular and relevant sources, we hope to continue expanding this dataset in the future.
 
       - title: "Gains from globalization and economic nationalism: AMLO versus NAFTA in the 2006 Mexican elections"
+        map: {key: amlo-nafta, theme: trade, where: [Mexico]}
         url: "https://onlinelibrary.wiley.com/doi/abs/10.1111/ecpo.12236"
         venue: "Economics and Politics"
         year: "2024"
@@ -233,6 +246,7 @@ groups:
           that year's election, and campaign media strategies in 2012 map to this earlier backlash.
 
       - title: "Export side effects of wars on organized crime: The case of Mexico"
+        map: {key: drug-war-exports, theme: trade, where: [Mexico]}
         url: "https://www.sciencedirect.com/science/article/abs/pii/S0022199623000612"
         venue: "Journal of International Economics"
         year: "2023"
@@ -255,6 +269,7 @@ groups:
     title: "Revise and resubmit"
     items:
       - title: "Direct flights, trade and specialization"
+        map: {key: direct-flights, theme: trade, where: [Global]}
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5507340"
         status: "Revise and resubmit"
         venue: "Oxford Bulletin of Economics and Statistics"
@@ -271,6 +286,7 @@ groups:
           trade and influences countries' patterns of specialization.
 
       - title: "Industrial Matching in Refugees’ Settlement Choices: Evidence from Venezuelans in Colombia"
+        map: {key: industrial-matching, theme: migration, where: [Venezuela, Colombia]}
         url: "https://egobiernoytp.tec.mx/sites/default/files/2026-08/Industrial_Matching_Refugees_Settlement_Choices.pdf"
         status: "Revise and resubmit"
         venue: "World Development"
@@ -293,6 +309,7 @@ groups:
     title: "Working papers"
     items:
       - title: "Autocrats in crisis mode: Strategic favoritism during economic shocks"
+        map: {key: crisis-favoritism, theme: autocracy, where: [Venezuela, Sub-Saharan Africa]}
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5670570"
         links:
           - label: "VoxDev Column"
@@ -314,6 +331,7 @@ groups:
           response to economic shocks.
 
       - title: "Welfare-enhancing sanction-proofing strategies: Theory and Evidence from Venezuela"
+        map: {key: sanction-proofing, theme: sanctions, where: [Venezuela]}
         abstract: >-
           Economic sanctions are usually evaluated as external shocks that reduce income in target
           countries. This paper argues that their net welfare consequences depend on the sanction-proofing
@@ -336,6 +354,7 @@ groups:
           case, liberalization was plausibly a welfare-enhancing sanction-proofing strategy.
 
       - title: "Proximity as a Substitute of Contract Enforcement in Specialized Trade"
+        map: {key: proximity-contracts, theme: trade, where: [Global]}
         url: "https://egobiernoytp.tec.mx/sites/default/files/2025-11/Proximity_Substitute_Contract_Enforcement_Specialized_Trade.pdf"
         coauthors: "Luis Espinoza-Bardales"
         abstract: >-
@@ -350,6 +369,7 @@ groups:
           sharply with distance toward destinations with weak contract enforcement institutions.
 
       - title: "Vulnerability, fear of retaliation and clientelism: Organizer identity and the backfire of solidarity"
+        map: {key: clientelism-retaliation, theme: autocracy, where: [Venezuela]}
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4796587"
         coauthors: "Salvador Traettino"
         abstract: >-
@@ -364,6 +384,7 @@ groups:
           responses from the regime.
 
       - title: "Effective Threat, Ineffective Action: The Narrow Influence of the ICC on State Killings in Venezuela"
+        map: {key: icc-killings, theme: sanctions, where: [Venezuela]}
         url: "https://egobiernoytp.tec.mx/sites/default/files/2026-08/Effective_Threat_Ineffective_Action.pdf"
         coauthors: "Rui Alleyne"
         abstract: >-
@@ -379,6 +400,7 @@ groups:
           that avoiding accountability requires maintaining power rather than moderating repression.
 
       - title: "Information Asymmetries and Outside Options on Election Day: Theory and Evidence from Venezuela’s 2024 Election Fraud"
+        map: {key: election-night, theme: autocracy, where: [Venezuela]}
         url: "https://egobiernoytp.tec.mx/sites/default/files/2026-08/Information_Asymmetries_Outside_Options_Election.pdf"
         coauthors: "Zinedine Partipilo Cornielles"
         abstract: >-
@@ -396,6 +418,7 @@ groups:
           these findings, our model seamlessly explains both parties’ key decisions and statements.
 
       - title: "Economic Resilience of Migrants’ Transit Routes: Evidence from Venezuela’s Refugee Shock"
+        map: {key: transit-routes, theme: migration, where: [Venezuela]}
         url: "https://egobiernoytp.tec.mx/sites/default/files/2026-08/Economic_Resilience_Migrants_Transit_Routes.pdf"
         coauthors: "Victoria Calderón and Ariadna Moro"
         abstract: >-
@@ -410,6 +433,7 @@ groups:
           reorganizing around the demand the crisis itself generated.
 
       - title: "Coalition trimming in spiraling economies: The case of Venezuela's Oil Czar"
+        map: {key: coalition-trimming, theme: autocracy, where: [Venezuela]}
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4790241"
         coauthors: "Jesús Daboín and Raúl Duarte"
         abstract: >-
@@ -425,12 +449,14 @@ groups:
     title: "Book chapters, conference papers and teaching case studies"
     items:
       - title: "Defying the odds: María Corina Machado and Venezuela's 2024 Election"
+        map: {key: machado-case, theme: autocracy, where: [Venezuela], go: "See the case"}
         url: "https://case.hks.harvard.edu/defying-the-odds-maria-corina-machado-and-venezuela-s-2024-election/"
         venue: "Harvard Kennedy School Teaching Case Study"
         year: "2026"
         coauthors: "Bethany Romano and Dan Levy (faculty lead)"
 
       - title: "Economic Development in Historical Political Economy"
+        map: {key: hpe-chapter, theme: trade, go: "Read the chapter"}
         url: "https://academic.oup.com/edited-volume/44005/chapter-abstract/396764599?redirectedFrom=fulltext"
         venue: "The Oxford Handbook of Historical Political Economy"
         year: "2022"
@@ -453,6 +479,7 @@ groups:
           identify paths to break away from the low-growth equilibrium of less-developed countries.
 
       - title: "Is remote work in high demand? Evidence from job postings during COVID-19"
+        map: {key: remote-work-postings, theme: data, year: 2021}
         url: "https://dl.acm.org/doi/10.1145/3460112.3471984"
         venue: "ACM's COMPASS 2021 Papers and Proceedings"
         coauthors: "Carlos Daboín"
@@ -470,6 +497,7 @@ groups:
           occupations with high returns to experience.
 
       - title: "Improving Worker Safety in the Era of Machine Learning"
+        map: {key: worker-safety-case, theme: data, go: "See the case"}
         url: "https://www.hbs.edu/faculty/Pages/item.aspx?num=53417"
         venue: "Harvard Business School Teaching Case Study"
         year: "2017"

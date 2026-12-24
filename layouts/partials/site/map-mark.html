@@ -1,0 +1,12 @@
+{{- /* The mark of a work, as on the research map: a circle for research, a square for a policy report;
+       solid when published or accepted, a ring with a dot for revise and resubmit, hollow for a working
+       paper, dashed for work in progress. Takes color, kind and stage. */ -}}
+{{- $hollow := in (slice "rr" "working" "progress") .stage -}}
+<svg class="mark" viewBox="-11 -11 22 22" aria-hidden="true" focusable="false">
+  {{- if eq .kind "policy" -}}
+  <rect x="-7" y="-7" width="14" height="14" rx="2.2" fill="{{ if $hollow }}#fff{{ else }}{{ .color }}{{ end }}" stroke="{{ .color }}" stroke-width="2.4"{{ if eq .stage "progress" }} stroke-dasharray="3.2 2.7"{{ end }}/>
+  {{- else -}}
+  <circle r="8" fill="{{ if $hollow }}#fff{{ else }}{{ .color }}{{ end }}" stroke="{{ .color }}" stroke-width="2.4"{{ if eq .stage "progress" }} stroke-dasharray="3.2 2.7"{{ end }}/>
+  {{- if eq .stage "rr" }}<circle r="3.4" fill="{{ .color }}"/>{{ end -}}
+  {{- end -}}
+</svg>

@@ -1,0 +1,133 @@
+# Research map (/research-map/). The map draws every entry of research.yaml and policy.yaml that has
+# a `map:` tag, plus the entries listed under `more:` below.
+#
+# After changing this file, or a title, abstract, status or map tag in research.yaml or policy.yaml,
+# rebuild the map:   python3 tools/research-map/make_map.py
+title: "Research map"
+intro: >-
+  Each mark is a paper or a policy report, grouped by theme and joined to the works closest to it in
+  topic. Point at a mark for its title, or select it for details.
+
+# Themes, in the order they sit around the map (neighbours in this list are neighbours on the map).
+#   id     what `theme:` in a map tag refers to
+#   name   shown on the map
+#   color  the six colors were checked together to stay apart for color-blind readers; change one
+#          only with a re-check
+themes:
+  - id: autocracy
+    name: "Authoritarian politics"
+    color: "#005494"
+  - id: sanctions
+    name: "Sanctions and external pressure"
+    color: "#862e50"
+  - id: migration
+    name: "Migration and refugees"
+    color: "#de7a3c"
+  - id: trade
+    name: "Trade, geography and development"
+    color: "#1da09a"
+  - id: growth
+    name: "Growth and diversification policy"
+    color: "#806504"
+  - id: data
+    name: "Data and measurement"
+    color: "#806ed0"
+
+# The Where buttons above the map, in this order. Each needs at least one entry tagged with it.
+where: [Venezuela, Mexico, El Salvador, Colombia, Panama, United States, Global]
+
+# Entries that are on the CV but in neither research.yaml nor policy.yaml.
+#   kind   research | policy
+#   stage  progress (work in progress) | working | published
+more:
+  - key: calamities
+    title: "Favoritism during calamities: Theory and global evidence from natural disasters"
+    kind: research
+    stage: progress
+    theme: autocracy
+    where: [Global]
+  - key: capital-cities
+    title: "Defend the palace: Autocratic favors towards and within capital cities"
+    kind: research
+    stage: progress
+    theme: autocracy
+  - key: elite-redistribution
+    title: "Elite redistribution as crisis management: How rents were spread during Venezuela's collapse"
+    kind: research
+    stage: progress
+    theme: autocracy
+    where: [Venezuela]
+  - key: usurpation-devices
+    title: "Participatory institutions as usurpation devices: The case of Venezuela's Consejos Comunales"
+    kind: research
+    stage: progress
+    theme: autocracy
+    where: [Venezuela]
+  - key: after-chavez
+    title: "Disappointment or alienation: Individual preferences and behavior after voting on Hugo Chávez"
+    kind: research
+    stage: progress
+    theme: autocracy
+    where: [Venezuela]
+  - key: tren-de-aragua
+    title: "Refugee shocks and the diffusion of organized crime: Evidence from Tren de Aragua in Latin America"
+    kind: research
+    stage: progress
+    theme: migration
+    where: [Venezuela, Latin America]
+  - key: return-migration
+    title: "Cross-generation return migration: Evidence from Venezuela's refugee shock"
+    kind: research
+    stage: progress
+    theme: migration
+    where: [Venezuela]
+  - key: autoparts
+    title: "Mexico Private Country Sector Diagnostic: Sector assessment of the Mexican autoparts industry"
+    kind: policy
+    stage: published
+    publisher: "International Finance Corporation"
+    year: 2026
+    theme: growth
+    where: [Mexico]
+  - key: salvador-prices
+    title: "Niveles de precios y distorsiones de mercado: Determinantes del costo de vida en El Salvador"
+    kind: policy
+    stage: published
+    publisher: "Escuela de Gobierno y Transformación Pública, Tec de Monterrey"
+    year: 2025
+    theme: growth
+    where: [El Salvador]
+
+# Links come from the words that titles and abstracts share. Correct them by hand here.
+#   add: [key, key, what the two share]     cut: [key, key]
+links:
+  add:
+    - [salvador-complexity, panama-proximities, "technological proximities to find diversification opportunities"]
+    - [colombia-roadmap, industrial-matching, "Venezuelans in Colombia"]
+    - [elite-redistribution, coalition-trimming, "elites during Venezuela's economic collapse"]
+    - [capital-cities, crisis-favoritism, "favoritism under autocracy"]
+    - [gasoline-subsidies, oil-revenues, "sharing Venezuela's oil wealth"]
+    - [misiones-poverty, oil-revenues, "social protection in Venezuela"]
+    - [hermosillo, baja-california, "growth diagnostics for Mexican states and cities"]
+  cut:
+    # a shared word, not a shared topic
+    - [us-cities-complexity, capital-cities]
+    - [growing-cities, capital-cities]
+    - [hpe-chapter, capital-cities]
+    - [captured-councils, proximity-contracts]
+    - [captured-councils, hpe-chapter]
+    - [glocal, icc-killings]
+    - [remoteness-book, glocal]
+    - [crisis-favoritism, tren-de-aragua]
+    - [climate-matching, proximity-contracts]
+    - [industrial-matching, mexico-diversification]
+    - [transparent-corruption, transit-routes]
+    - [glocal, hpe-chapter]
+    - [amlo-nafta, colombia-roadmap]
+
+# Words that say nothing about topic here: common research words, Spanish function words, and words
+# nearly every entry shares (most of this work is about Venezuela; the Where buttons show place).
+ignore_words: [evidence, theory, case, effect, effects, economic, find, findings, global, direct,
+               work, growing, future, analysis, rethinking, growth, policy, social, prosperity, demand,
+               connections, leveraging, venezuela, venezuelan, económica, económico,
+               el, la, los, las, de, del, en, y, para, un, una, su, sus, por, con, que, al, lo, se, es]

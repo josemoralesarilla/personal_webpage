@@ -1,0 +1,67 @@
+/* The research map page (/research-map/). The map's own styles travel inside research-map.js;
+   this file styles the page around it and the list under it. */
+
+.mappage { padding: 60px 0 68px; }
+.mappage h1 {
+  margin: 18px 0 18px;
+  font: 400 clamp(38px, 5vw, 58px)/1.04 var(--serif);
+  letter-spacing: -0.022em;
+}
+.mappage .lead {
+  max-width: 760px;
+  font-size: 19.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.mappage .mapbox {
+  min-height: 420px;
+  margin: 40px 0 0;
+  font-family: var(--sans);
+}
+.mapnote {
+  max-width: 760px;
+  margin-top: 20px;
+  font: 400 14.5px/1.5 var(--sans);
+  color: var(--ink-3);
+}
+
+.group > h3 .swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+.mrows { margin: 0; padding: 0; list-style: none; }
+.mrow {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 14px;
+  padding: 15px 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.mrow .mark { width: 20px; height: 20px; margin-top: 3px; overflow: visible; }
+.mrow__title {
+  font: 580 18.5px/1.32 var(--serif);
+  letter-spacing: -0.004em;
+  text-wrap: balance;
+}
+.mrow__title a { color: inherit; text-decoration-color: transparent; }
+.mrow__title a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.mrow__meta {
+  margin-top: 4px;
+  font: 400 15px/1.4 var(--sans);
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .mappage { padding: 40px 0 48px; }
+  .mappage .mapbox { margin-top: 30px; min-height: 0; }
+}
+@media (max-width: 680px) {
+  .mappage .lead { font-size: 18px; }
+  .mrow__title { font-size: 17.5px; }
+}
+@media print {
+  .mapnote a { display: none; }
+}

@@ -1,6 +1,9 @@
 # Policy reports (newest first) and data tools.
+# map: places a report on the research map (/research-map/): key, theme (an id from data/research_map.yaml)
+# and where (places it is about). A report with status: "Draft" is drawn as in progress.
 reports:
   - title: "Diversificación productiva en México: Comercio, inversión y capacidad industrial"
+    map: {key: mexico-diversification, theme: growth, where: [Mexico]}
     publisher: "Center for Trade Policy and Global Value Chains in North America (CEPCAN), Tec de Monterrey"
     date: "2026"
     year: "2026"
@@ -10,21 +13,25 @@ reports:
       - label: "Companion data tool: Brújula Económica"
         url: "https://brujula.montelva.ai/"
   - title: "Monitoreo económico de alta resolución en El Salvador: Estimación oportuna del crecimiento del PIB y su desagregación espacial"
+    map: {key: salvador-nowcasting, theme: data, where: [El Salvador]}
     url: "https://egobiernoytp.tec.mx/sites/default/files/2026-07/monitoreo_economico_alta_resolucion_salvador.pdf"
     publisher: "Escuela de Gobierno y Transformación Pública, Tec de Monterrey"
     date: "July 2026"
     year: "2026"
   - title: "La Complejidad Económica de El Salvador: Usando proximidades tecnológicas para identificar oportunidades de diversificación productiva"
+    map: {key: salvador-complexity, theme: growth, where: [El Salvador]}
     url: "https://egobiernoytp.tec.mx/sites/default/files/2024-07/2024-06-wp1-complejidad-economica-el-salvador_1.pdf"
     publisher: "Escuela de Gobierno y Transformación Pública, Tec de Monterrey"
     date: "June 2024"
     year: "2024"
   - title: "Prosperity over Conflict: Leveraging economic interdependence for offshore energy developments in the Levant"
+    map: {key: levant-energy, theme: trade, where: [Levant]}
     url: "https://bush.tamu.edu/wp-content/uploads/2024/05/MWP_Levant_V4_Iss2.pdf"
     publisher: "Mosbacher Institute, Texas A&M University"
     date: "May 2024"
     year: "2024"
   - title: "Economic Integration of Venezuelan Immigrants in Colombia: A Policy Roadmap"
+    map: {key: colombia-roadmap, theme: migration, where: [Venezuela, Colombia]}
     url: "https://www.cgdev.org/sites/default/files/economic-integration-venezuelan-immigrants-colombia-policy-roadmap-ENG.pdf"
     publisher: "Center for Global Development"
     date: "December 2022"
@@ -33,26 +40,31 @@ reports:
       - label: "Versión en Español"
         url: "https://www.cgdev.org/sites/default/files/economic-integration-venezuelan-immigrants-colombia-policy-roadmap-ESP.pdf"
   - title: "Remote work wanted? Analyzing online job postings during COVID-19"
+    map: {key: remote-work-brookings, theme: data, go: "Read the article"}
     url: "https://www.brookings.edu/blog/up-front/2021/08/12/remote-work-wanted-analyzing-online-job-postings-during-covid-19/"
     publisher: "The Brookings Institution"
     date: "August 2021"
     year: "2021"
   - title: "Growing cities that work for all: A capabilities-based approach to regional economic competitiveness"
+    map: {key: growing-cities, theme: growth, where: [United States]}
     url: "https://www.brookings.edu/wp-content/uploads/2019/05/GrowingCitiesthatWorkforAll-FINALforWeb.pdf"
     publisher: "The Brookings Institution"
     date: "May 2019"
     year: "2019"
   - title: "Economic complexity and technological relatedness: Findings for American Cities"
+    map: {key: us-cities-complexity, theme: growth, where: [United States]}
     url: "https://www.brookings.edu/wp-content/uploads/2019/05/Technical-Paper.pdf"
     publisher: "The Brookings Institution"
     date: "May 2019"
     year: "2019"
   - title: "Impact of the 2017 sanctions on Venezuela: Revisiting the evidence"
+    map: {key: sanctions-2017, theme: sanctions, where: [Venezuela]}
     url: "https://www.brookings.edu/research/revisiting-the-evidence-impact-of-the-2017-sanctions-on-venezuela/"
     publisher: "The Brookings Institution"
     date: "May 2019"
     year: "2019"
   - title: "Sanctions on Venezuela: Cause or consequence of the crisis?"
+    map: {key: sanctions-cause, theme: sanctions, where: [Venezuela], go: "Read the article"}
     url: "https://medium.com/@jose.morales.arilla/sanctions-on-venezuela-cause-or-consequence-of-the-crisis-916c5b14b1fc"
     publisher: "Prodavinci and Medium"
     date: "May 2019"
@@ -61,51 +73,61 @@ reports:
       - label: "Versión en Español"
         url: "https://prodavinci.com/sanciones-causa-o-consecuencia-de-la-crisis/"
   - title: "There is a future after cars: Economic growth analysis for Hermosillo"
+    map: {key: hermosillo, theme: growth, where: [Mexico]}
     url: "https://growthlab.cid.harvard.edu/files/hermosillo_economic_analysis_cidrfwp96.pdf"
     publisher: "CID Working Papers, Harvard University"
     date: "October 2018"
     year: "2018"
   - title: "Tabasco: Reporte de complejidad económica"
+    map: {key: tabasco, theme: growth, where: [Mexico]}
     url: "https://growthlab.cid.harvard.edu/files/growthlab/files/tabasco_complejidadeconomica_cidrfwp107.pdf"
     publisher: "CID Working Papers, Harvard University"
     date: "September 2018"
     year: "2018"
   - title: "Campeche: Reporte de complejidad económica"
+    map: {key: campeche, theme: growth, where: [Mexico]}
     url: "https://growthlab.cid.harvard.edu/files/growthlab/files/campeche_complejidadeconomica_cidrfwp102.pdf"
     publisher: "CID Working Papers, Harvard University"
     date: "September 2018"
     year: "2018"
   - title: "Baja California: Reporte de complejidad económica"
+    map: {key: baja-california, theme: growth, where: [Mexico]}
     url: "https://growthlab.cid.harvard.edu/files/growthlab/files/baja_complejidadeconomica_cidrfwp97.pdf"
     publisher: "CID Working Papers, Harvard University"
     date: "September 2018"
     year: "2018"
   - title: "Diversificación y desarrollo en Venezuela: ¿Qué hacer si el petróleo ya no basta?"
+    map: {key: venezuela-diversification, theme: growth, where: [Venezuela], go: "Read the article"}
     url: "https://prodavinci.com/diversificacion-y-desarrollo-en-venezuela-que-hacer-si-el-petroleo-ya-no-basta/"
     publisher: "Prodavinci"
     date: "January 2018"
     year: "2018"
   - title: "Panama beyond the Canal: Using technological proximities to identify opportunities for productive diversification"
+    map: {key: panama-proximities, theme: growth, where: [Panama]}
     url: "https://growthlab.cid.harvard.edu/files/growthlab/files/panama_complexity_wp_324.pdf"
     publisher: "CID Working Papers, Harvard University"
     date: "October 2016"
     year: "2016"
   - title: "Economic complexity in Panama: Assessing opportunities for productive diversification"
+    map: {key: panama-complexity, theme: growth, where: [Panama]}
     url: "https://www.hks.harvard.edu/publications/economic-complexity-panama-assessing-opportunities-productive-diversification"
     publisher: "CID Working Papers, Harvard University"
     date: "October 2016"
     year: "2016"
   - title: "Pobreza, cobertura de las Misiones y necesidad de protección social para la reforma económica de Venezuela"
+    map: {key: misiones-poverty, theme: growth, where: [Venezuela]}
     url: "https://growthlab.cid.harvard.edu/files/growthlab/files/cid_rfwp74.pdf"
     publisher: "CID Working Papers, Harvard University"
     date: "June 2016"
     year: "2016"
   - title: "Direct Distribution of Oil Revenues in Venezuela: A Viable Alternative?"
+    map: {key: oil-revenues, theme: growth, where: [Venezuela]}
     url: "https://www.cgdev.org/sites/default/files/1426486_file_Rodriguez_et_al_Venezuela_OTC_FINAL_0.pdf"
     publisher: "CGD Working Papers, Harvard University"
     date: "September 2012"
     year: "2012"
   - title: "Rethinking the Taboo: Gasoline Subsidies in Venezuela"
+    map: {key: gasoline-subsidies, theme: growth, where: [Venezuela]}
     url: "https://www.dropbox.com/s/za0et5ii0z9arxe/SYPA%20-%20Barrios%2C%20Morales%20%282012%29.pdf?dl=0"
     publisher: "Harvard Kennedy School"
     date: "May 2012"
