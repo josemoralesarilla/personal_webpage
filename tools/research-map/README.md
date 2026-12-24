@@ -38,9 +38,13 @@ all in `data/research_map.yaml`. The same themes are the topic buttons above the
 ## How the home page works with its maps
 
 The two home-page maps are built with `embed: true`: they carry no abstracts, their key is a plain
-legend, and instead of opening a card they tell the page what the reader selects. `assets/js/site.js`
-listens: a mark goes to the entry with that key in the list (`rmap:select`), a bubble sets the
-topic filter (`rmap:theme`), and the topic buttons set the map's theme in return (`box.rmapTheme`).
+legend, and they tell the page what the reader selects. `assets/js/site.js` listens: a mark goes to
+the entry with that key in the list (`rmap:select`), a bubble sets the topic filter (`rmap:theme`),
+and the topic buttons set the map's theme in return (`box.rmapTheme`).
+
+With a mouse the title shows on hover and a click goes to the entry. A finger has no hover, so on a
+touch screen the first tap opens a short card (topic, title, coauthors, venue) and the second tap,
+or the card's button, goes to the entry. The button's words are set in `GO` in `make_map.py`.
 The comment at the top of `src/map.js` lists the events and handles.
 
 ## Where the code comes from

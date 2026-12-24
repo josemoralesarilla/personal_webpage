@@ -1,6 +1,14 @@
 (function () {
   'use strict';
 
+  // Put a place on the page in the address bar, so that it can be linked to and Back returns from it.
+  // A page shown inside another page's frame (a file preview, for one) is not allowed to: carry on without.
+  function setAddress(hash) {
+    try {
+      if (window.history && history.pushState) { history.pushState(null, '', hash); }
+    } catch (e) { /* not allowed here */ }
+  }
+
   // Abstracts: collapsed by default, opened one at a time or all together.
   var toggles = Array.prototype.slice.call(document.querySelectorAll('.toggle[aria-controls]'));
 
@@ -56,7 +64,7 @@
       var top = Math.min.apply(null, items.map(function (el) {
         return el.getBoundingClientRect().top + window.pageYOffset;
       }));
-      if (window.history && history.pushState) { history.pushState(null, '', '#media-' + topic); }
+      setAddress('#media-' + topic);
       // Keep the section heading in view when the first marked piece sits near it.
       var section = document.getElementById('opinion');
       var limit = section ? section.getBoundingClientRect().top + window.pageYOffset - 92 : 0;
@@ -203,7 +211,7 @@
         event.preventDefault();
         if (el.hidden) { apply(''); }
         showEntry(el, box);
-        if (window.history && history.pushState) { history.pushState(null, '', '#' + el.id); }
+        setAddress('#' + el.id);
       });
       // The map is drawn again when its width crosses over to the narrow layout.
       box.addEventListener('rmap:ready', function () { if (current && box.rmapTheme) { box.rmapTheme(current); } });

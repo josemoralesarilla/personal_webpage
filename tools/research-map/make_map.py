@@ -22,6 +22,7 @@ The drawing itself is build.py and src/, adapted from https://github.com/xuyiqin
 import argparse
 import contextlib
 import io
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -42,6 +43,8 @@ GROUP_STAGE = {"publications": "published", "chapters": "published", "revise-and
                "working-papers": "working", "work-in-progress": "in progress"}
 # the home page's maps: name, the kind of work each shows
 SECTIONS = [("research", "research"), ("policy", "policy")]
+# The words on the button of a section map's card (the card opens when a mark is tapped on a touch screen).
+GO = {"research": "Go to the paper in the list", "policy": "Go to the report in the list"}
 
 
 def fail(msg):
@@ -68,6 +71,11 @@ def entry(tag, where, **fields):
     return {k: v for k, v in out.items() if v not in (None, "", [])}
 
 
+def shown(title):
+    """A title as the page's lists show it: Hugo sets an apostrophe after a letter as a typographic one."""
+    return re.sub(r"(?<=\w)'", "\u2019", str(title or ""))
+
+
 def collect():
     works = []
     for g in read("research.yaml").get("groups") or []:
@@ -77,14 +85,14 @@ def collect():
             status = str(it.get("status") or "").strip() or GROUP_STAGE.get(g.get("id"), "published")
             aw = it.get("award") or {}
             award = ", ".join(str(x) for x in (aw.get("name"), aw.get("by"), aw.get("year")) if x)
-            works.append(entry(it["map"], f"data/research.yaml, '{it.get('title')}'", title=it.get("title"), kind="research",
+            works.append(entry(it["map"], f"data/research.yaml, '{it.get('title')}'", title=shown(it.get("title")), kind="research",
                                status=status, year=it.get("year"), venue=it.get("venue"), url=it.get("url"),
                                coauthors=it.get("coauthors"), abstract=it.get("abstract"), links=it.get("links"),
                                award=award))
     for it in read("policy.yaml").get("reports") or []:
         if "map" not in it:
             continue
-        works.append(entry(it["map"], f"data/policy.yaml, '{it.get('title')}'", title=it.get("title"), kind="policy",
+        works.append(entry(it["map"], f"data/policy.yaml, '{it.get('title')}'", title=shown(it.get("title")), kind="policy",
                            status=it.get("status") or "published", year=it.get("year"), date=it.get("date"),
                            venue=it.get("publisher"), url=it.get("url"), coauthors=it.get("coauthors"), links=it.get("links")))
     keys = [w["key"] for w in works]
@@ -108,7 +116,7 @@ def lay_out(works, conf, name, layout, section=None):
                              papers=[w["key"] for w in works if w["theme"] == str(t["id"])]) for t in themes],
                 add=inside(links.get("add")), cut=inside(links.get("cut")), ignore_words=conf.get("ignore_words") or [])
     if section:
-        tdoc.update(map=section, embed=True)
+        tdoc.update(map=section, embed=True, go=GO[section])
     elif conf.get("where"):
         tdoc["where"] = conf["where"]
     with tempfile.TemporaryDirectory() as tmp:

@@ -6,7 +6,8 @@
 // A page that lists the works itself can work with the map (data built with embed: true). The map's box
 // then sends three events: "rmap:select" when the reader selects a mark (detail.key; call preventDefault()
 // and no card opens), "rmap:theme" when they select a theme (detail.theme, an id or null), and "rmap:ready"
-// after each drawing. The page can call box.rmapTheme(id or null) to show one theme, and
+// after each drawing. With a mouse or the keyboard a mark is selected at once. On a touch screen the first
+// tap opens a short card that says which work it is, and a second tap, or the card's button, selects it. The page can call box.rmapTheme(id or null) to show one theme, and
 // box.rmapPoint(key or null) to point at a work.
 // research-map: draws the map that build.py lays out. build.py puts the data and the styles into this
 // file (the two placeholders below) and writes the result to site/research-map.js.
@@ -210,7 +211,7 @@
       wrap.innerHTML = '<svg class="rmap-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' +
         (view === "time" ? "Timeline" : "Map") + " of " + P.length + ' works, grouped by theme"></svg>';
       var svg = wrap.querySelector("svg"), pop = document.createElement("div");
-      pop.className = "rmap-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Paper details"); pop.hidden = true;
+      pop.className = "rmap-pop" + (D.embed ? " rmap-pop-short" : ""); pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Paper details"); pop.hidden = true;
       popHost.appendChild(pop);
       if (view === "time") svg.classList.add("rmap-time");
       svg.style.maxWidth = Math.round(W * 1.3) + "px";  // a small map is not blown up past 1.3 times its size
@@ -281,16 +282,18 @@
         var best = -1, bd = (R * 3.2) * (R * 3.2);
         P.forEach(function (p, j) { var dx = p.x - pt.x, dy = p.y - pt.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = j; } });
         if (best < 0) return false;
-        if (emit("rmap:select", { key: P[best].f.id, title: P[best].f.t })) return true;  // local
+        if (D.embed && pinned !== best) { openPop(best); return true; }  // local: a tap first says which work this is
+        if (emit("rmap:select", { key: P[best].f.id, title: P[best].f.t })) { if (pinned !== null) closePop(); return true; }  // local
         if (pinned === best) closePop(); else openPop(best);
         return true;
       };
 
       // a click on a bubble or a theme name shows only that theme; a second click shows all again
       var themeOn = null, held = null;  // held: a paper whose card is open in the other pane
+      var themeBack = null;  // local: the theme that was on when a card opened over it; it returns when the card closes
       var setTheme = function (k) {
         if (pinned !== null) { pinned = null; pop.hidden = true; moved = null; }
-        held = null;
+        held = null; themeBack = null;
         themeOn = k;
         svg.classList.toggle("rmap-dim", k !== null);
         P.forEach(function (p) { p.g.classList.toggle("rmap-on", p.ts.indexOf(k) >= 0); });
@@ -400,12 +403,23 @@
         // hover: the title at once; the card only on a click or tap
         g.addEventListener("mouseenter", function () { if (!fromTouch() && !grip) enter(i); });
         g.addEventListener("mouseleave", function () { if (!fromTouch() && !grip) leave(); });
-        var toggle = function () {
-          if (emit("rmap:select", { key: p.f.id, title: p.f.t })) return;  // local: the page shows the work itself
+        // local: inside a page that lists the works, a mouse click sends "rmap:select" at once (the title shows
+        // on hover); a finger has no hover, so the first tap opens the card and the second, or the card's
+        // button, sends it
+        var toggle = function (tap) {
+          if (D.embed && tap && pinned !== i) { openPop(i); return; }
+          if (emit("rmap:select", { key: p.f.id, title: p.f.t })) { if (pinned !== null) closePop(); return; }
           if (pinned === i) closePop(); else openPop(i);
         };
-        g.addEventListener("click", function (ev) { ev.stopPropagation(); toggle(); });
-        g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
+        g.addEventListener("click", function (ev) { ev.stopPropagation(); toggle(touchy && fromTouch()); });
+        g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(false); } });
+        // local: a mark reached with the keyboard shows its title, as one under the mouse does
+        var keyed = false;
+        g.addEventListener("focus", function () {
+          try { keyed = g.matches(":focus-visible"); } catch (x) { keyed = false; }
+          if (keyed && !grip) enter(i);
+        });
+        g.addEventListener("blur", function () { if (keyed) { keyed = false; leave(); } });
         p.g = g;
       });
       // touch: hold a finger on the map for a moment, then slide it; the paper nearest the finger shows as
@@ -666,10 +680,12 @@
 
       // the card: opens beside the dot, inside the map's box, never over the dot
       var openPop = function (i) {
-        var p = P[i], f = p.f, u = safeUrl(f.u), img = safeUrl(f.f);
+        var p = P[i], f = p.f, u = D.embed ? "" : safeUrl(f.u), img = safeUrl(f.f);  // local: embedded, the card leads to the page's list, not away
+        var back = D.embed ? (themeOn !== null ? themeOn : themeBack) : null;
         if (themeOn !== null) { themeOn = null; labels.forEach(function (e) { e.classList.remove("rmap-on"); }); }
-        pinned = i; held = null; focus(i);
+        pinned = i; held = null; focus(i, !!D.embed);  // local: embedded, the card alone names the work
         others(function (q) { q.peerPin(i); });
+        themeBack = back;
         // local: the card says where the work stands, names coauthors as the site does, and lists its links
         var ven = f.v ? "<em>" + esc(f.v) + "</em>" : "";
         var stand = f.k ? (f.st === "progress" ? "Draft policy report" : "Policy report") + (f.v ? " \u00b7 " + esc(f.v) : "") + (f.st !== "progress" && (f.d || f.y) ? ", " + esc(f.d || f.y) : "")
@@ -686,9 +702,15 @@
           (f.ps ? '<div class="rmap-ve">Working paper ' + esc(f.ps) + " \u2192 published " + esc(f.y) + "</div>" : "") +
           (f.aw ? '<div class="rmap-aw">' + esc(f.aw) + "</div>" : "") + "</div></div>" +
           (f.s ? '<p class="rmap-s">' + esc(f.s) + "</p>" : f.ab ? '<p class="rmap-ab">' + esc(f.ab) + "</p>" : "") +
-          (u || more.length ? '<p class="rmap-go">' + (u ? '<a class="rmap-main-link" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(f.go || (f.k ? "Read the report" : "Read the paper")) + " \u2197</a>" : "") + more.join("") + "</p>" : "");
+          (D.embed ? '<p class="rmap-go"><button type="button" class="rmap-goto">' + esc(D.go || "Show in the list") + " \u2193</button></p>"
+            : u || more.length ? '<p class="rmap-go">' + (u ? '<a class="rmap-main-link" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(f.go || (f.k ? "Read the report" : "Read the paper")) + " \u2197</a>" : "") + more.join("") + "</p>" : "");
         pop.hidden = false;
         pop.querySelector(".rmap-x").addEventListener("click", function (e) { e.stopPropagation(); closePop(); });
+        var go = pop.querySelector(".rmap-goto");
+        if (go) go.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (emit("rmap:select", { key: f.id, title: f.t }) && pinned !== null) closePop();
+        });
         placePop(p);
       };
       pop.addEventListener("click", function (e) { e.stopPropagation(); });
@@ -764,8 +786,9 @@
         pop.style.top = top + "px";
       };
       var closePop = function () {
-        var was = pinned;
+        var was = pinned, th = themeBack;
         pinned = null; pop.hidden = true; moved = null; unfocus();
+        if (th !== null) setTheme(th);  // local
         if (was !== null) others(function (q) { q.peerUnpin(); });
       };
 
@@ -787,7 +810,8 @@
           e.preventDefault();
           box.querySelectorAll("[data-mv]").forEach(function (b) { b.classList.toggle("rmap-on", b === a); });
           closePop(); nudge(null);
-          if (themeOn !== null) showTheme(themeOn);
+          // local: embedded, the topic chosen on the page stays on in both views
+          if (themeOn !== null) { if (D.embed) setTheme(themeOn); else showTheme(themeOn); }
           var time = a.dataset.mv === "time";
           svg.classList.toggle("rmap-time", time);
           var h = time ? Ht : H, now = +svg.getAttribute("viewBox").split(" ")[3];

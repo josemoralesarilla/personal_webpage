@@ -7,7 +7,8 @@
 #   - the timeline ends in pipeline columns (Accepted, Working papers, In progress) and wraps lane names;
 #   - coauthors, extra links, a date, an award and the card's link text are passed through to the card;
 #   - a map can be built for a page that has its own list of the works (embed: true in the themes file):
-#     it has a plain key and no card text, and tells the page what the reader selects (see map.js).
+#     it has a plain key and a short card with one button (go:), and tells the page what the reader
+#     selects (see map.js).
 # make_map.py, next to this file, builds the map from the site's data files.
 """Build a research map: every paper a dot, grouped into the themes you name, linked to the papers
 that share its topic.
@@ -954,6 +955,7 @@ def build(papers_path, themes_path, out_dir, extra=None):
     data = dict(
         owner=pdoc.get("name") or "", style=layout, layouts=layouts,
         **({"name": str(tdoc["map"])} if tdoc.get("map") else {}), **({"embed": 1} if embed else {}),
+        **({"go": plain(tdoc["go"])} if embed and tdoc.get("go") else {}),  # local: the words on the card's button
         themes=[dict(id=str(t.get("id") or slug(t["name"])), name=t["name"], color=t.get("color") or COLORS[k % len(COLORS)])
                 for k, t in enumerate(themes)],
         papers=[dict(

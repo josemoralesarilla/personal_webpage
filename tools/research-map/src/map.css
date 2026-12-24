@@ -132,6 +132,11 @@ span.rmap-kb, span.rmap-kb:hover { cursor: default; border-color: transparent; c
 .rmap-pop .rmap-go a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: rgba(29, 63, 110, .32); }
 .rmap-pop .rmap-go a:hover { text-decoration-color: currentColor; }
 .rmap-pop .rmap-go .rmap-main-link { font-weight: 600; }
+/* local: in a page's own map the card is short (no abstract), so it is narrower and covers less of the map;
+   its one action is to go to the work in the page's list */
+.rmap-pop.rmap-pop-short { width: 380px; padding: 16px 18px 16px; }
+.rmap-pop .rmap-goto { font: inherit; font-weight: 600; color: var(--rmap-title); background: #fff; border: 1px solid var(--rmap-title); border-radius: 2px; padding: 8px 14px; cursor: pointer; }
+.rmap-pop .rmap-goto:hover, .rmap-pop .rmap-goto:active { background: var(--rmap-title); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .rmap-node .rmap-mark { transition: none; } }
 /* narrow screens: a smaller card, the picture above the text */
 @media (max-width: 640px) {
