@@ -469,7 +469,133 @@ html:not(.js) .toggle { display: none; }
 .js .work__abstract { display: none; }
 .js .work__abstract.is-open { display: block; }
 
+.work__where { min-width: 0; }
+.work__venue, .row__meta--split {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 20px;
+}
+.work__award {
+  margin-top: 10px;
+  font: 400 14.5px/1.5 var(--sans);
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------- topics and their maps */
+
+[hidden] { display: none !important; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+html:not(.js) .topics { display: none; }
+.topics { margin-bottom: 52px; }
+.mapfig { container-type: inline-size; }
+.mapbox { font-family: var(--sans); }
+/* Room for a map before it is drawn: the shape of its drawing, then its key. */
+.mapbox:empty::before { content: ""; display: block; aspect-ratio: var(--map-wide, 2 / 1); }
+.mapbox:empty::after { content: ""; display: block; height: 48px; }
+@container (max-width: 599px) {
+  .mapbox:empty::before { aspect-ratio: var(--map-tall, 4 / 5); }
+  .mapbox:empty::after { height: 84px; }
+}
+.mapnote {
+  margin-top: 14px;
+  font: 400 14px/1.5 var(--sans);
+  color: var(--ink-3);
+}
+.mapnote a .icon { width: 10px; height: 10px; margin-left: 2px; }
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+.filter__label {
+  margin-right: 8px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: var(--paper);
+  cursor: pointer;
+  font: 400 13.5px/1.2 var(--sans);
+  color: var(--ink);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.chip:hover { border-color: var(--accent); }
+.chip .n { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.chip[aria-pressed="true"] .n { color: #c9d6e8; }
+.chip__dot, .topic-tag__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.chip[aria-pressed="true"] .chip__dot { box-shadow: 0 0 0 1.5px #fff; }
+
+.topic-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: none;
+  font: 400 13px/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.topic-tag__dot { width: 8px; height: 8px; }
+.toc li.is-empty a { color: var(--ink-3); }
+.filter-note {
+  margin-top: 22px;
+  padding: 11px 14px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--tint);
+  font: 400 13.5px/1.45 var(--sans);
+  color: var(--ink);
+}
+.filter-note .topic-tag__dot { display: inline-block; margin-right: 7px; }
+.filter-note .link-btn { display: block; margin-top: 4px; font-size: 13px; }
+
+/* An entry reached from a map or from a link to it. */
+.is-target { position: relative; }
+.is-target::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 24px;
+  bottom: 22px;
+  width: 3px;
+  background: var(--accent);
+}
+.row.is-target::before { top: 18px; bottom: 17px; }
+.backmap { display: block; margin-top: 14px; }
+.work__title:focus, .row__title:focus { outline: none; }
+.work__title:focus-visible, .row__title:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
 /* -------------------------------------------------------------- ledgers */
+
+.ledger--first { border-top: 1px solid var(--ink); }
 
 .row {
   display: grid;
@@ -760,6 +886,9 @@ html:not(.js) .toggle { display: none; }
   .row__date { padding-top: 0; font-size: 13.5px; }
   .work__title { font-size: 19.5px; }
   .group + .group { margin-top: 52px; }
+  .work__venue, .row__meta--split { display: block; }
+  .work__venue .topic-tag, .row__meta--split .topic-tag { display: flex; margin-top: 3px; white-space: normal; }
+  .topics { margin-bottom: 44px; }
 }
 
 @media (max-width: 480px) {
@@ -774,7 +903,7 @@ html:not(.js) .toggle { display: none; }
 }
 
 @media print {
-  .site-header, .skip-link, .toggle, .link-btn, .more > summary { display: none !important; }
+  .site-header, .skip-link, .toggle, .link-btn, .more > summary, .topics { display: none !important; }
   .js .work__abstract { display: block; }
   .section__grid { display: block; }
   .section__label { position: static; margin-bottom: 16px; }
