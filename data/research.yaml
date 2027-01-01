@@ -54,26 +54,6 @@ groups:
           different dimensions of spatial inequality and enable systematic global comparisons of how
           economic activity is distributed within urban areas.
 
-      - title: "Identifying Economic and Displacement Effects of US Sanctions: Subnational Evidence from Venezuela's Oil Producing Regions"
-        map: {key: sanctions-displacement, theme: sanctions, where: [Venezuela]}
-        url: "https://egobiernoytp.tec.mx/sites/default/files/2026-08/Identifying_Economic_Migration_Effects_US.pdf"
-        status: "Accepted"
-        venue: "Latin American Policy"
-        coauthors: "Miguel Angel Santos and Zinedine Partipilo Cornielles"
-        abstract: >-
-          Starting in 2013, Venezuela experienced one of the largest economic collapses and refugee crises
-          in modern history, with more than eight million people (over 25\% of the population) emigrating.
-          A prominent literature argues that U.S. sanctions, first imposed in 2017, caused these outcomes
-          by eroding oil production and export revenues. If sanctions induced the economic collapse by
-          disrupting the oil sector, oil-producing municipalities should have experienced disproportionate
-          economic deterioration and outmigration. We test this hypothesis using a
-          difference-in-differences design that exploits the geographic concentration of oil production
-          across Venezuelan municipalities. Combining municipality-level panel data on nighttime lights,
-          staple food sales, migration to Colombia and electoral turnout, we find no evidence that
-          oil-producing municipalities experienced sharper economic declines or higher migration rates
-          upon sanctions. These findings challenge the view that sanctions were a primary driver of
-          Venezuela’s economic and refugee crisis.
-
       - title: "From Collective Punishment to Constraints on Authority: Rethinking the Impact of US Sanctions on Venezuela"
         map: {key: sanctions-book, theme: sanctions, where: [Venezuela], go: "Read the book"}
         url: "https://www.cambridge.org/core/elements/from-collective-punishment-to-constraints-on-authority/DC9C90202711E87EFF4E39CE38F30AE6"
@@ -311,6 +291,27 @@ groups:
           agency, refugees may sort towards economic opportunities consistent with their background - a
           relevant finding for policymakers concerned about the economic integration of the refugees they
           host.
+
+      - title: "Identifying Economic and Displacement Effects of US Sanctions: Subnational Evidence from Venezuela's Oil Producing Regions"
+        map: {key: sanctions-displacement, theme: sanctions, where: [Venezuela]}
+        url: "https://egobiernoytp.tec.mx/sites/default/files/2026-08/Identifying_Economic_Migration_Effects_US.pdf"
+        status: "Revise and resubmit"
+        venue: "Latin American Policy"
+        year: "2026"
+        coauthors: "Miguel Angel Santos and Zinedine Partipilo Cornielles"
+        abstract: >-
+          Starting in 2013, Venezuela experienced one of the largest economic collapses and refugee crises
+          in modern history, with more than eight million people (over 25\% of the population) emigrating.
+          A prominent literature argues that U.S. sanctions, first imposed in 2017, caused these outcomes
+          by eroding oil production and export revenues. If sanctions induced the economic collapse by
+          disrupting the oil sector, oil-producing municipalities should have experienced disproportionate
+          economic deterioration and outmigration. We test this hypothesis using a
+          difference-in-differences design that exploits the geographic concentration of oil production
+          across Venezuelan municipalities. Combining municipality-level panel data on nighttime lights,
+          staple food sales, migration to Colombia and electoral turnout, we find no evidence that
+          oil-producing municipalities experienced sharper economic declines or higher migration rates
+          upon sanctions. These findings challenge the view that sanctions were a primary driver of
+          Venezuela’s economic and refugee crisis.
 
   - id: working-papers
     title: "Working papers"
